@@ -3,7 +3,8 @@
 
 import { DefinitionTypeId } from "../catalog.js";
 
-import { defineType, keyedBlocks, ruleSetEntries } from "../ir.js";
+import { guiTopLevel } from "../gui-types.js";
+import { defineType, keyedBlocks } from "../ir.js";
 
 import type { DefinitionType } from "../ir.js";
 
@@ -13,5 +14,6 @@ export const guiType: DefinitionType = defineType({
   variants: [],
   localisation: [],
   modifiers: [],
-  entries: [ruleSetEntries("gui"), ruleSetEntries("gui_button")],
+  // What the factory of `guiTypes` builds (`0x1c12730` in 4.5.4): see `gui-types.ts`.
+  entries: guiTopLevel,
 });

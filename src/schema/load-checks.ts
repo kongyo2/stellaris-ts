@@ -1,6 +1,7 @@
 import { NodeKind, type EntryNode, type Scalar } from "../syntax/index.js";
 import type { SchemaModel } from "./ir.js";
-import { fleetActionFacts, subplansOf, type CategoryBudgetUse, type Subplan } from "./load-facts.js";
+import { guiChecks } from "./gui-checks.js";
+import { fleetActionFacts, subplansOf, type CategoryBudgetUse, type GuiElement, type Subplan } from "./load-facts.js";
 
 /**
  * What the game checks of a definition as it loads it, and tells only its log.
@@ -107,6 +108,12 @@ export interface LoadCheckContext {
   readonly budgetUse?: (category: string) => CategoryBudgetUse | undefined;
   /** The options a policy holds, by name; `undefined` for a policy nothing here knows. */
   readonly policyOptions?: (policy: string) => readonly string[] | undefined;
+  /**
+   * The element of the interface kept under a name, which the game looks up
+   * without regard to case: one a `guiTypes` block of the base game or of the
+   * mod declares. `undefined` for a name nothing declares.
+   */
+  readonly guiElement?: (name: string) => GuiElement | undefined;
 }
 
 export interface LoadFinding {
@@ -134,20 +141,29 @@ export interface LoadFinding {
    * `missing-script-id` for a trigger or an effect of a fleet action with no
    * `id`; `malformed-token` for a value the game's own reader cannot take;
    * `scopeless-event` for an event of some kind of object fired with none;
-   * `unknown-policy-option` for an option of another policy.
+   * `unknown-policy-option` for an option of another policy;
+   * `missing-field` for an element of the interface with no name;
+   * `missing-background` for a window that scrolls with nothing to take the
+   * wheel; `misdirected-scrollbar` for a vertical bar named where a
+   * horizontal one belongs; `duplicate-element` for a second element of one
+   * name in a window.
    */
   readonly code:
     | "conflicting-fields"
+    | "duplicate-element"
     | "duplicate-field"
     | "duplicate-subplan"
     | "hidden-event-options"
     | "incomplete-event"
     | "invalid-macro-entry"
     | "malformed-token"
+    | "misdirected-scrollbar"
     | "mismatched-event-trigger"
+    | "missing-background"
     | "missing-building-sets"
     | "missing-category"
     | "missing-description"
+    | "missing-field"
     | "missing-file"
     | "missing-script-id"
     | "missing-uplifted-portrait"
@@ -1746,6 +1762,8 @@ function typeChecks(
   switch (type) {
     case "economic_plan":
       return economicPlan(id, body);
+    case "gui_type":
+      return guiChecks(body, context);
     case "ai_budget":
       return aiBudget(id, body, context);
     case "script_value":
@@ -1794,6 +1812,7 @@ export const loadCheckedTypes: ReadonlySet<string> = new Set([
   "district",
   "economic_plan",
   "event",
+  "gui_type",
   "megastructure",
   "model_animation",
   "model_entity",

@@ -129,9 +129,6 @@ export type GrandArchiveShipCategoryTypeRef = VanillaId<"grand_archive_ship_cate
 /** Any `graphical_culture` identifier: the ones vanilla ships, or one this mod defines. */
 export type GraphicalCultureRef = VanillaId<"graphical_culture"> | (string & {});
 
-/** Any `gui_type` identifier: the ones vanilla ships, or one this mod defines. */
-export type GuiTypeRef = VanillaId<"gui_type"> | (string & {});
-
 /** Any `job` identifier: the ones vanilla ships, or one this mod defines. */
 export type JobRef = VanillaId<"job"> | (string & {});
 
@@ -1100,58 +1097,89 @@ export interface RuleSetGovernmentTriggerTraitsCountry {
 
 /** `background` as gui_background writes it. */
 export interface RuleSetGuiBackgroundBackground {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
   readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
   readonly centerPosition?: boolean | Authored;
   readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly frame?: PdxNumber | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfBackground | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfBackground | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly no_clicksound?: boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
   readonly scale?: PdxNumber | Authored;
-  readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `browserType` as gui writes it. */
-export interface RuleSetGuiBrowsertype {
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly position: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly size: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly spriteType?: SpriteRef | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
@@ -1160,116 +1188,36 @@ export interface RuleSetGuiButtonButtontype {
   readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
   readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly buttonFont?: BitmapfontRef | Authored;
   readonly buttonText?: string | PdxNumber | boolean | Authored;
-  readonly centerPosition?: true | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
   readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
   readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly frame?: PdxNumber | Authored;
-  readonly hitbox_margin?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly if_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly if_scaled_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly animation_time?: PdxNumber | Authored;
-  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly hide_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly moveable?: boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly show_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly show_sound?: "select_click" | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfButtontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfButtontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
   readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
@@ -1278,29 +1226,46 @@ export interface RuleSetGuiButtonButtontype {
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly no_clicksound?: boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
   readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
   readonly shortcut?: string | PdxNumber | boolean | Authored;
-  readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
   readonly text_offset?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
   readonly web_link?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
@@ -1309,21 +1274,39 @@ export interface RuleSetGuiButtonButtontype {
 /** `effectButtonType` as gui_button writes it. */
 export interface RuleSetGuiButtonEffectbuttontype {
   readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly buttonFont?: BitmapfontRef | Authored;
   readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
   readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly effect: ButtonEffectRef | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly frame?: PdxNumber | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfEffectbuttontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfEffectbuttontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
   readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
@@ -1332,25 +1315,46 @@ export interface RuleSetGuiButtonEffectbuttontype {
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly no_clicksound?: boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly rotation?: PdxNumber | Authored;
   readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
   readonly shortcut?: string | PdxNumber | boolean | Authored;
-  readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
   readonly web_link?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
@@ -1359,20 +1363,38 @@ export interface RuleSetGuiButtonEffectbuttontype {
 /** `guiButtonType` as gui_button writes it. */
 export interface RuleSetGuiButtonGuibuttontype {
   readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly buttonFont?: BitmapfontRef | Authored;
   readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
   readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly frame?: PdxNumber | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfGuibuttontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfGuibuttontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
   readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
@@ -1381,25 +1403,46 @@ export interface RuleSetGuiButtonGuibuttontype {
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly no_clicksound?: boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly oversound?: SoundEffectRef | Authored;
-  readonly parent?: GuiTypeRef | string | PdxNumber | boolean | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
   readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
   readonly shortcut?: string | PdxNumber | boolean | Authored;
-  readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
   readonly web_link?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
@@ -1408,17 +1451,39 @@ export interface RuleSetGuiButtonGuibuttontype {
 /** `checkboxType` as gui writes it. */
 export interface RuleSetGuiCheckboxtype {
   readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
   readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfCheckboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfCheckboxtype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
   readonly navLeft?: string | PdxNumber | boolean | Authored;
@@ -1426,160 +1491,100 @@ export interface RuleSetGuiCheckboxtype {
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly no_clicksound?: boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
   readonly scale?: PdxNumber | Authored;
   readonly shortCut?: string | PdxNumber | boolean | Authored;
-  readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
 /** `containerWindowType` as gui writes it. */
 export interface RuleSetGuiContainerwindowtype {
   readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
   readonly animation_time?: PdxNumber | Authored;
   readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly autohide_scrollbars?: boolean | Authored;
   readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
   readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
   readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
   readonly click_to_front?: boolean | Authored;
-  readonly clicksound?: SoundEffectRef | Authored;
   readonly clipping?: boolean | Authored;
+  readonly closed_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
   readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly drag_scroll?: boolean | Authored;
   readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
   readonly dynamic_extra_height?: PdxNumber | Authored;
   readonly dynamic_extra_height_max?: PdxNumber | Authored;
   readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly dynamic_extra_y_max?: PdxNumber | Authored;
   readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
   readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
   readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
   readonly fade_time?: PdxNumber | Authored;
   readonly fade_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
-  readonly font?: BitmapfontRef | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hide_animation_time?: PdxNumber | Authored;
   readonly hide_animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
   readonly hide_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly horizontalBorder?: string | PdxNumber | boolean | Authored;
+  readonly hide_sound?: SoundEffectRef | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly horizontalScrollbar?: string | PdxNumber | boolean | Authored;
   readonly iconType?: RuleSetGuiIcontype | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly if_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly if_scaled_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly animation_time?: PdxNumber | Authored;
-  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly hide_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly moveable?: boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly show_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly show_sound?: "select_click" | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
+  readonly if_resolution?: RuleSetGuiIfContainerwindowtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfContainerwindowtype | Authored;
   readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
   readonly listBoxType?: RuleSetGuiListboxtype | Authored;
   readonly margin?: {
@@ -1589,8 +1594,6 @@ export interface RuleSetGuiContainerwindowtype {
   readonly top?: PdxNumber | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
   readonly movable?: boolean | Authored;
   readonly moveable?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
@@ -1598,124 +1601,152 @@ export interface RuleSetGuiContainerwindowtype {
   readonly navLeft?: string | PdxNumber | boolean | Authored;
   readonly navRight?: string | PdxNumber | boolean | Authored;
   readonly navUp?: string | PdxNumber | boolean | Authored;
-  readonly no_clicksound?: boolean | Authored;
+  readonly open_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly origo?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly oversound?: SoundEffectRef | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
+  readonly peek_check_size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_check_top_left?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly respect_parent_boundaries?: boolean | Authored;
-  readonly scale?: PdxNumber | Authored;
   readonly scroll_wheel_factor?: PdxNumber | Authored;
   readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
+  readonly show_animation_time?: PdxNumber | Authored;
   readonly show_animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
   readonly show_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
   readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
   readonly smooth_scrolling?: boolean | Authored;
   readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
-  readonly upsound?: "click" | Authored;
-  readonly verticalScrollbar?: string | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly verticalScrollbar?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `curveGraphType` as gui writes it. */
+export interface RuleSetGuiCurvegraphtype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfCurvegraphtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfCurvegraphtype | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
 /** `dropDownBoxType` as gui writes it. */
 export interface RuleSetGuiDropdownboxtype {
   readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
   readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
   readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
   readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
+  readonly click_to_front?: boolean | Authored;
   readonly clipping?: boolean | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
-  readonly expandButton?: {
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly clicksound?: SoundEffectRef | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly delayedTooltipText?: string | Authored;
-  readonly font?: BitmapfontRef | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly no_clicksound?: boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly oversound?: SoundEffectRef | Authored;
-  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
-  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly show_sound?: SoundEffectRef | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
-  readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
-  readonly tooltip?: string | Authored;
-  readonly tooltipText?: string | Authored;
-  readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly up_sound?: SoundEffectRef | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly closed_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly expandedWindow?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly animation_time?: PdxNumber | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
   readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
+  readonly contractOnLeave?: boolean | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
   readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
   readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
   readonly dynamic_extra_height?: PdxNumber | Authored;
   readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly dynamic_extra_y_max?: PdxNumber | Authored;
   readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
   readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
+  readonly expandButton?: RuleSetGuiBackgroundBackground | Authored;
+  readonly expandedOnTop?: boolean | Authored;
+  readonly expandedWindow?: RuleSetGuiContainerwindowtype | Authored;
   readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly fade_time?: PdxNumber | Authored;
+  readonly fade_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
   readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
-  readonly hide_animation_type?: "decelerated" | "accelerated" | Authored;
-  readonly hide_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hideHeaderOnExpand?: boolean | Authored;
+  readonly hide_sound?: SoundEffectRef | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly iconType?: RuleSetGuiIcontype | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfDropdownboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfDropdownboxtype | Authored;
   readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
   readonly listBoxType?: RuleSetGuiListboxtype | Authored;
   readonly margin?: {
@@ -1725,79 +1756,132 @@ export interface RuleSetGuiDropdownboxtype {
   readonly top?: PdxNumber | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly movable?: boolean | Authored;
+  readonly moveable?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
   readonly navLeft?: string | PdxNumber | boolean | Authored;
   readonly navRight?: string | PdxNumber | boolean | Authored;
   readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly open_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
+  readonly origo?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly peek_check_size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_check_top_left?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly respect_parent_boundaries?: boolean | Authored;
+  readonly scroll_wheel_factor?: PdxNumber | Authored;
   readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly show_animation_type?: "decelerated" | "accelerated" | Authored;
-  readonly show_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly show_sound?: SoundEffectRef | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
   readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
+  readonly smooth_scrolling?: boolean | Authored;
   readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly verticalScrollbar?: string | PdxNumber | boolean | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
+}
+
+/** `dropDownMenuType` as gui writes it. */
+export interface RuleSetGuiDropdownmenutype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dropDown?: string | PdxNumber | boolean | Authored;
+  readonly heading?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfDropdownmenutype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfDropdownmenutype | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
 /** `editBoxType` as gui writes it. */
 export interface RuleSetGuiEditboxtype {
   readonly allow_multi_line?: boolean | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly cursor?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
   readonly font?: BitmapfontRef | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfEditboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfEditboxtype | Authored;
+  readonly ignore_tab_navigation?: boolean | Authored;
+  readonly ime_composition_background?: string | PdxNumber | boolean | Authored;
+  readonly ime_text_color?: PdxValue | Authored;
   readonly instantTextBoxType?: boolean | Authored;
   readonly limited_height?: boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
   readonly max_characters?: PdxNumber | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
@@ -1807,12 +1891,25 @@ export interface RuleSetGuiEditboxtype {
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly overlay?: RuleSetOverlayOverlay | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
   readonly text_color_code?: string | Authored;
   readonly textureFile?: string | PdxNumber | boolean | Authored;
@@ -1820,89 +1917,92 @@ export interface RuleSetGuiEditboxtype {
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
   readonly use_special_chars?: boolean | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
   readonly wrap_text?: boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
 /** `extendedScrollbarType` as gui writes it. */
 export interface RuleSetGuiExtendedscrollbartype {
-  readonly alwaysTransparent?: boolean | Authored;
   readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly decreaseButton?: {
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
+  readonly clickonly?: boolean | Authored;
+  readonly decreaseButton?: RuleSetGuiBackgroundBackground | Authored;
   readonly defaultSelection?: boolean | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly drag?: boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly increaseButton?: {
+  readonly if_resolution?: RuleSetGuiIfExtendedscrollbartype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfExtendedscrollbartype | Authored;
+  readonly increaseButton?: RuleSetGuiBackgroundBackground | Authored;
+  readonly lockable?: boolean | Authored;
+  readonly maxValue?: PdxNumber | Authored;
+  readonly minValue?: PdxNumber | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
   readonly position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly slider?: {
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly slider?: RuleSetGuiBackgroundBackground | Authored;
+  readonly startValue?: PdxNumber | Authored;
+  readonly stepSize?: PdxNumber | Authored;
+  readonly tileSize?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly startValue: PdxNumber | Authored;
-  readonly track?: {
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly track?: RuleSetGuiBackgroundBackground | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
 /** `gridBoxType` as gui writes it. */
 export interface RuleSetGuiGridboxtype {
   readonly add_horizontal?: boolean | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
   readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
   readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfGridboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfGridboxtype | Authored;
   readonly is_dynamic?: boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly max_slots?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly max_slots_horizontal?: PdxNumber | Authored;
   readonly max_slots_vertical?: PdxNumber | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
@@ -1918,176 +2018,1188 @@ export interface RuleSetGuiGridboxtype {
   readonly top?: PdxNumber | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly resizeparent?: boolean | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: string | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly slotSize?: {
-  readonly height?: PdxNumber | number | string | Authored;
-  readonly width?: PdxNumber | number | string | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly resizeparent?: boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly slotSize?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
   readonly wraparound?: boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
 /** `iconType` as gui writes it. */
 export interface RuleSetGuiIcontype {
-  readonly alpha?: PdxNumber | Authored;
+  readonly "3dposition"?: PdxValue | Authored;
+  readonly allwaystransparent?: boolean | Authored;
   readonly alwaysTransparent?: boolean | Authored;
   readonly alwaystransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly buttonMesh?: string | PdxNumber | boolean | Authored;
   readonly centerPosition?: boolean | Authored;
-  readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
-  readonly font?: BitmapfontRef | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
   readonly frame?: PdxNumber | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly if_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly if_scaled_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly animation_time?: PdxNumber | Authored;
-  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly hide_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly moveable?: boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly show_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly show_sound?: "select_click" | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfIcontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfIcontype | Authored;
+  readonly lower_right?: PdxValue | Authored;
   readonly mirror?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly rotation?: PdxNumber | Authored;
   readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
-  readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly upper_left?: PdxValue | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
-/** `instantTextboxType` as gui writes it. */
-export interface RuleSetGuiInstanttextboxtype {
+/** `background` as gui_if writes it. */
+export interface RuleSetGuiIfBackground {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly appendtext?: string | PdxNumber | boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly concepts_show_missing_dlc?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
   readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfBackground | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfBackground | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `buttonType` as gui_if writes it. */
+export interface RuleSetGuiIfButtontype {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfButtontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfButtontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `checkboxType` as gui_if writes it. */
+export interface RuleSetGuiIfCheckboxtype {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfCheckboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfCheckboxtype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `containerWindowType` as gui_if writes it. */
+export interface RuleSetGuiIfContainerwindowtype {
+  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
+  readonly animation_time?: PdxNumber | Authored;
+  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly autohide_scrollbars?: boolean | Authored;
+  readonly background?: RuleSetGuiBackgroundBackground | Authored;
+  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
+  readonly click_to_front?: boolean | Authored;
+  readonly clipping?: boolean | Authored;
+  readonly closed_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly drag_scroll?: boolean | Authored;
+  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly dynamic_extra_y_max?: PdxNumber | Authored;
+  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
+  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
+  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
+  readonly fade_time?: PdxNumber | Authored;
+  readonly fade_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hide_animation_time?: PdxNumber | Authored;
+  readonly hide_animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly hide_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly hide_sound?: SoundEffectRef | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontalScrollbar?: string | PdxNumber | boolean | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfContainerwindowtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfContainerwindowtype | Authored;
+  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
+  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
+  readonly margin?: {
+  readonly bottom?: PdxNumber | Authored;
+  readonly left?: PdxNumber | Authored;
+  readonly right?: PdxNumber | Authored;
+  readonly top?: PdxNumber | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly movable?: boolean | Authored;
+  readonly moveable?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly open_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly origo?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly peek_check_size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_check_top_left?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly respect_parent_boundaries?: boolean | Authored;
+  readonly scroll_wheel_factor?: PdxNumber | Authored;
+  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
+  readonly show_animation_time?: PdxNumber | Authored;
+  readonly show_animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly show_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly show_sound?: SoundEffectRef | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
+  readonly smooth_scrolling?: boolean | Authored;
+  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly verticalScrollbar?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `curveGraphType` as gui_if writes it. */
+export interface RuleSetGuiIfCurvegraphtype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfCurvegraphtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfCurvegraphtype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `dropDownBoxType` as gui_if writes it. */
+export interface RuleSetGuiIfDropdownboxtype {
+  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly background?: RuleSetGuiBackgroundBackground | Authored;
+  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
+  readonly click_to_front?: boolean | Authored;
+  readonly clipping?: boolean | Authored;
+  readonly closed_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
+  readonly contractOnLeave?: boolean | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly dynamic_extra_y_max?: PdxNumber | Authored;
+  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
+  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
+  readonly expandButton?: RuleSetGuiBackgroundBackground | Authored;
+  readonly expandedOnTop?: boolean | Authored;
+  readonly expandedWindow?: RuleSetGuiContainerwindowtype | Authored;
+  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
+  readonly fade_time?: PdxNumber | Authored;
+  readonly fade_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hideHeaderOnExpand?: boolean | Authored;
+  readonly hide_sound?: SoundEffectRef | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfDropdownboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfDropdownboxtype | Authored;
+  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
+  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
+  readonly margin?: {
+  readonly bottom?: PdxNumber | Authored;
+  readonly left?: PdxNumber | Authored;
+  readonly right?: PdxNumber | Authored;
+  readonly top?: PdxNumber | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly movable?: boolean | Authored;
+  readonly moveable?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly open_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly origo?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly peek_check_size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_check_top_left?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly respect_parent_boundaries?: boolean | Authored;
+  readonly scroll_wheel_factor?: PdxNumber | Authored;
+  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
+  readonly show_sound?: SoundEffectRef | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
+  readonly smooth_scrolling?: boolean | Authored;
+  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `dropDownMenuType` as gui_if writes it. */
+export interface RuleSetGuiIfDropdownmenutype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dropDown?: string | PdxNumber | boolean | Authored;
+  readonly heading?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfDropdownmenutype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfDropdownmenutype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `editBoxType` as gui_if writes it. */
+export interface RuleSetGuiIfEditboxtype {
+  readonly allow_multi_line?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly cursor?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfEditboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfEditboxtype | Authored;
+  readonly ignore_tab_navigation?: boolean | Authored;
+  readonly ime_composition_background?: string | PdxNumber | boolean | Authored;
+  readonly ime_text_color?: PdxValue | Authored;
+  readonly instantTextBoxType?: boolean | Authored;
+  readonly limited_height?: boolean | Authored;
+  readonly max_characters?: PdxNumber | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overlay?: RuleSetOverlayOverlay | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_color_code?: string | Authored;
+  readonly textureFile?: string | PdxNumber | boolean | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly use_special_chars?: boolean | Authored;
+  readonly wrap_text?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `effectButtonType` as gui_if writes it. */
+export interface RuleSetGuiIfEffectbuttontype {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly effect?: ButtonEffectRef | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfEffectbuttontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfEffectbuttontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `extendedScrollbarType` as gui_if writes it. */
+export interface RuleSetGuiIfExtendedscrollbartype {
+  readonly background?: RuleSetGuiBackgroundBackground | Authored;
+  readonly clickonly?: boolean | Authored;
+  readonly decreaseButton?: RuleSetGuiBackgroundBackground | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly drag?: boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfExtendedscrollbartype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfExtendedscrollbartype | Authored;
+  readonly increaseButton?: RuleSetGuiBackgroundBackground | Authored;
+  readonly lockable?: boolean | Authored;
+  readonly maxValue?: PdxNumber | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly minValue?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly slider?: RuleSetGuiBackgroundBackground | Authored;
+  readonly startValue?: PdxNumber | Authored;
+  readonly stepSize?: PdxNumber | Authored;
+  readonly tileSize?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly track?: RuleSetGuiBackgroundBackground | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `gridBoxType` as gui_if writes it. */
+export interface RuleSetGuiIfGridboxtype {
+  readonly add_horizontal?: boolean | Authored;
+  readonly background?: RuleSetGuiBackgroundBackground | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfGridboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfGridboxtype | Authored;
+  readonly is_dynamic?: boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_slots?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly max_slots_horizontal?: PdxNumber | Authored;
+  readonly max_slots_vertical?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly padding?: {
+  readonly bottom?: PdxNumber | Authored;
+  readonly left?: PdxNumber | Authored;
+  readonly right?: PdxNumber | Authored;
+  readonly top?: PdxNumber | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly resizeparent?: boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly slotSize?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly wraparound?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `guiButtonType` as gui_if writes it. */
+export interface RuleSetGuiIfGuibuttontype {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfGuibuttontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfGuibuttontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `iconType` as gui_if writes it. */
+export interface RuleSetGuiIfIcontype {
+  readonly "3dposition"?: PdxValue | Authored;
+  readonly allwaystransparent?: boolean | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly buttonMesh?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfIcontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfIcontype | Authored;
+  readonly lower_right?: PdxValue | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly mirror?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upper_left?: PdxValue | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `instantTextboxType` as gui_if writes it. */
+export interface RuleSetGuiIfInstanttextboxtype {
+  readonly allwaystransparent?: boolean | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly appendtext?: string | PdxNumber | boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly concepts_show_missing_dlc?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly fixedSize?: boolean | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfInstanttextboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfInstanttextboxtype | Authored;
+  readonly ignore_special_chars?: boolean | Authored;
   readonly maxHeight?: PdxNumber | Authored;
   readonly maxWidth?: PdxNumber | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
   readonly multiline?: boolean | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly scale?: PdxNumber | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly scrollbarType?: string | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
   readonly text_color_code?: string | Authored;
   readonly textureFile?: string | Authored;
@@ -2099,417 +3211,1474 @@ export interface RuleSetGuiInstanttextboxtype {
   readonly [key: string]: PdxValue | undefined;
 }
 
-/** `listBoxType` as gui writes it. */
-export interface RuleSetGuiListboxtype {
+/** `layout` as gui_if writes it. */
+export interface RuleSetGuiIfLayout {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfLayout | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfLayout | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly positionType?: RuleSetGuiPositiontype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `listBoxType` as gui_if writes it. */
+export interface RuleSetGuiIfListboxtype {
+  readonly allwaystransparent?: boolean | Authored;
   readonly alwaysTransparent?: boolean | Authored;
   readonly alwaystransparent?: boolean | Authored;
   readonly autohide_scrollbar?: boolean | Authored;
-  readonly background?: string | PdxNumber | boolean | RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly navDown?: string | PdxNumber | boolean | Authored;
-  readonly navLeft?: string | PdxNumber | boolean | Authored;
-  readonly navRight?: string | PdxNumber | boolean | Authored;
-  readonly navUp?: string | PdxNumber | boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly priority?: PdxNumber | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbartype?: string | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spacing?: PdxNumber | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `pdx_tooltip_anchor_offset` as gui_localisation writes it. */
-export interface RuleSetGuiLocalisationPdxTooltipAnchorOffset {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `OverlappingElementsBoxType` as gui writes it. */
-export interface RuleSetGuiOverlappingelementsboxtype {
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly direction?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly first_on_top?: boolean | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly navDown?: string | PdxNumber | boolean | Authored;
-  readonly navLeft?: string | PdxNumber | boolean | Authored;
-  readonly navRight?: string | PdxNumber | boolean | Authored;
-  readonly navUp?: string | PdxNumber | boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly spacing?: PdxNumber | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `positionType` as gui writes it. */
-export interface RuleSetGuiPositiontype {
-  readonly dynamic_extra_height?: PdxNumber | Authored;
-  readonly if_scaled_resolution?: {
-  readonly min_height: PdxNumber | Authored;
-  readonly position: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly background?: string | PdxNumber | boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `scrollbarType` as gui writes it. */
-export interface RuleSetGuiScrollbartype {
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: {
-  readonly alwaystransparent?: boolean | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly position: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly quadTextureSprite?: SpriteRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | Authored;
-  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_species_piechart_default" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly leftbutton: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxValue: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly minValue: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
-  readonly navDown?: string | PdxNumber | boolean | Authored;
-  readonly navLeft?: string | PdxNumber | boolean | Authored;
-  readonly navRight?: string | PdxNumber | boolean | Authored;
-  readonly navUp?: string | PdxNumber | boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly overlay?: RuleSetOverlayOverlay | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly priority?: PdxNumber | Authored;
-  readonly rightbutton: string | PdxNumber | boolean | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly slider: string | PdxNumber | boolean | Authored;
-  readonly snappoint?: string | PdxNumber | boolean | Authored;
-  readonly snappoint_center?: string | PdxNumber | boolean | Authored;
-  readonly startValue: PdxNumber | Authored;
-  readonly stepSize: PdxNumber | Authored;
-  readonly track: string | PdxNumber | boolean | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `smoothListboxType` as gui writes it. */
-export interface RuleSetGuiSmoothlistboxtype {
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly alwaystransparent?: boolean | Authored;
-  readonly autohide_scrollbar?: boolean | Authored;
-  readonly background?: string | PdxNumber | boolean | RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dropDown?: string | PdxNumber | boolean | Authored;
   readonly dynamic_extra_height?: PdxNumber | Authored;
-  readonly font?: BitmapfontRef | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly heading?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly if_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly if_resolution?: RuleSetGuiIfListboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfListboxtype | Authored;
   readonly max_height?: PdxNumber | Authored;
   readonly max_width?: PdxNumber | Authored;
+  readonly membername?: string | PdxNumber | boolean | Authored;
   readonly min_height?: PdxNumber | Authored;
   readonly min_width?: PdxNumber | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly if_scaled_resolution?: {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly animation_time?: PdxNumber | Authored;
-  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
-  readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly hide_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
-  readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly max_height?: PdxNumber | Authored;
-  readonly max_width?: PdxNumber | Authored;
-  readonly min_height?: PdxNumber | Authored;
-  readonly min_width?: PdxNumber | Authored;
-  readonly moveable?: boolean | Authored;
-  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly show_position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly show_sound?: "select_click" | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
-  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
-  readonly [key: string]: PdxValue | undefined;
-} | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
   readonly navLeft?: string | PdxNumber | boolean | Authored;
   readonly navRight?: string | PdxNumber | boolean | Authored;
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly offset?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly priority?: PdxNumber | Authored;
-  readonly scale?: PdxNumber | Authored;
   readonly scrollbarType?: string | Authored;
+  readonly scrollbar_side?: "Left" | "Right" | "left" | "right" | Authored;
   readonly single_choice?: boolean | Authored;
   readonly size?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
-} | RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
+} | Authored;
   readonly spacing?: PdxNumber | Authored;
-  readonly text?: string | PdxNumber | boolean | Authored;
-  readonly text_color_code?: string | Authored;
+  readonly step?: PdxNumber | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
   readonly wraparound?: boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
-/** `spinnerType` as gui writes it. */
-export interface RuleSetGuiSpinnertype {
+/** `multiSpriteButtonType` as gui_if writes it. */
+export interface RuleSetGuiIfMultispritebuttontype {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
-  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly leftbutton: string | PdxNumber | boolean | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxValue?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly name: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfMultispritebuttontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfMultispritebuttontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `OverlappingElementsBoxType` as gui_if writes it. */
+export interface RuleSetGuiIfOverlappingelementsboxtype {
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly direction?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly first_on_top?: boolean | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfOverlappingelementsboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfOverlappingelementsboxtype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
   readonly navLeft?: string | PdxNumber | boolean | Authored;
   readonly navRight?: string | PdxNumber | boolean | Authored;
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly overlay?: RuleSetOverlayOverlay | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly priority?: PdxNumber | Authored;
-  readonly rightbutton: string | PdxNumber | boolean | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
-  readonly startValue?: PdxNumber | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spacing?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
-/** `borderSize` as gui_standard_element writes it. */
-export interface RuleSetGuiStandardElementBordersize {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `position` as gui_standard_element writes it. */
-export interface RuleSetGuiStandardElementPosition {
-  readonly x: PdxNumber | `${number}%` | Authored;
-  readonly y: PdxNumber | `${number}%` | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `size` as gui_standard_element writes it. */
-export interface RuleSetGuiStandardElementSize {
-  readonly x: PdxNumber | number | string | Authored;
-  readonly y: PdxNumber | number | string | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `size` as gui_standard_element writes it. */
-export interface RuleSetGuiStandardElementSize2 {
-  readonly height?: PdxNumber | number | string | Authored;
-  readonly width?: PdxNumber | number | string | Authored;
-  readonly [key: string]: PdxValue | undefined;
-}
-
-/** `textboxType` as gui writes it. */
-export interface RuleSetGuiTextboxtype {
+/** `overlay` as gui_if writes it. */
+export interface RuleSetGuiIfOverlay {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
   readonly alwaysTransparent?: boolean | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
   readonly defaultSelection?: boolean | Authored;
   readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
   readonly font?: BitmapfontRef | Authored;
   readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfOverlay | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfOverlay | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `positionType` as gui_if writes it. */
+export interface RuleSetGuiIfPositiontype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfPositiontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfPositiontype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `radioButtonGroupType` as gui_if writes it. */
+export interface RuleSetGuiIfRadiobuttongrouptype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfRadiobuttongrouptype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfRadiobuttongrouptype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly radioButton?: PdxValue | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `scrollbargroupType` as gui_if writes it. */
+export interface RuleSetGuiIfScrollbargrouptype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfScrollbargrouptype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfScrollbargrouptype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly radioScrollbar?: PdxValue | Authored;
+  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `scrollbarType` as gui_if writes it. */
+export interface RuleSetGuiIfScrollbartype {
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly drag?: boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfScrollbartype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfScrollbartype | Authored;
+  readonly leftbutton?: string | PdxNumber | boolean | Authored;
+  readonly lockable?: boolean | Authored;
+  readonly maxValue?: PdxNumber | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly minValue?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly overlay?: RuleSetOverlayOverlay | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly rangeLimitMax?: PdxNumber | Authored;
+  readonly rangeLimitMaxIcon?: string | PdxNumber | boolean | Authored;
+  readonly rangeLimitMin?: PdxNumber | Authored;
+  readonly rangeLimitMinIcon?: string | PdxNumber | boolean | Authored;
+  readonly rightbutton?: string | PdxNumber | boolean | Authored;
+  readonly scroll_speed?: PdxNumber | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly slider?: string | PdxNumber | boolean | Authored;
+  readonly snappoint?: string | PdxNumber | boolean | Authored;
+  readonly snappoint_center?: string | PdxNumber | boolean | Authored;
+  readonly startValue?: PdxNumber | Authored;
+  readonly stepSize?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly track?: string | PdxNumber | boolean | Authored;
+  readonly useRangeLimit?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `smoothListboxType` as gui_if writes it. */
+export interface RuleSetGuiIfSmoothlistboxtype {
+  readonly allwaystransparent?: boolean | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly autohide_scrollbar?: boolean | Authored;
+  readonly background?: string | PdxNumber | boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dropDown?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly heading?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfSmoothlistboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfSmoothlistboxtype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly membername?: string | PdxNumber | boolean | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly scrollbarType?: string | Authored;
+  readonly scrollbar_side?: "Left" | "Right" | "left" | "right" | Authored;
+  readonly single_choice?: boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spacing?: PdxNumber | Authored;
+  readonly step?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly wraparound?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `spinnerType` as gui_if writes it. */
+export interface RuleSetGuiIfSpinnertype {
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly drag?: boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfSpinnertype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfSpinnertype | Authored;
+  readonly leftbutton?: string | PdxNumber | boolean | Authored;
+  readonly lockable?: boolean | Authored;
+  readonly maxValue?: PdxNumber | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly overlay?: RuleSetOverlayOverlay | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly rightbutton?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly startValue?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `textboxType` as gui_if writes it. */
+export interface RuleSetGuiIfTextboxtype {
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly fixedSize?: boolean | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfTextboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfTextboxtype | Authored;
   readonly maxHeight?: PdxNumber | Authored;
   readonly maxWidth?: PdxNumber | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly textblock?: PdxValue | Authored;
+  readonly textureFile?: string | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `windowType` as gui_if writes it. */
+export interface RuleSetGuiIfWindowtype {
+  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
+  readonly animation_time?: PdxNumber | Authored;
+  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly background?: string | PdxNumber | boolean | Authored;
+  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
+  readonly click_to_front?: boolean | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
+  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
+  readonly fullScreen?: boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hide_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontalBorder?: string | PdxNumber | boolean | Authored;
+  readonly horizontalScrollbar?: string | PdxNumber | boolean | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfWindowtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfWindowtype | Authored;
+  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
+  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
+  readonly max_height?: PdxNumber | Authored;
+  readonly max_width?: PdxNumber | Authored;
+  readonly min_height?: PdxNumber | Authored;
+  readonly min_width?: PdxNumber | Authored;
+  readonly moveable?: boolean | Authored;
+  readonly multiSpriteButtonType?: RuleSetGuiMultispritebuttontype | Authored;
+  readonly name?: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
+  readonly show_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
+  readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
+  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly verticalBorder?: string | PdxNumber | boolean | Authored;
+  readonly verticalScrollbar?: string | PdxNumber | boolean | Authored;
+  readonly windowType?: RuleSetGuiWindowtype | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `instantTextboxType` as gui writes it. */
+export interface RuleSetGuiInstanttextboxtype {
+  readonly allwaystransparent?: boolean | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly appendtext?: string | PdxNumber | boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly concepts_show_missing_dlc?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly fixedSize?: boolean | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfInstanttextboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfInstanttextboxtype | Authored;
+  readonly ignore_special_chars?: boolean | Authored;
+  readonly maxHeight?: PdxNumber | Authored;
+  readonly maxWidth?: PdxNumber | Authored;
+  readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
-  readonly pdx_tooltip_anchor_offset?: RuleSetGuiLocalisationPdxTooltipAnchorOffset | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
   readonly pdx_tooltip_delayed?: string | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly scale?: PdxNumber | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly scrollbarType?: string | Authored;
   readonly text?: string | PdxNumber | boolean | Authored;
   readonly text_color_code?: string | Authored;
   readonly textureFile?: string | Authored;
   readonly tooltip?: string | Authored;
   readonly tooltipText?: string | Authored;
   readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly truncate?: boolean | Authored;
   readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
-/** `windowType` as gui writes it. */
-export interface RuleSetGuiWindowtype {
-  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
-  readonly background?: string | PdxNumber | boolean | RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
-  readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
-  readonly defaultSelection?: boolean | Authored;
+/** `layout` as gui writes it. */
+export interface RuleSetGuiLayout {
+  readonly delayedTooltipText?: string | Authored;
   readonly dontRender?: string | PdxNumber | boolean | Authored;
-  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
-  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
-  readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly fullScreen?: boolean | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
-  readonly horizontalBorder?: string | PdxNumber | boolean | Authored;
-  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
-  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
-  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
-  readonly moveable?: boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfLayout | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfLayout | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly positionType?: RuleSetGuiPositiontype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `listBoxType` as gui writes it. */
+export interface RuleSetGuiListboxtype {
+  readonly allwaystransparent?: boolean | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly autohide_scrollbar?: boolean | Authored;
+  readonly background?: string | PdxNumber | boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dropDown?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly heading?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfListboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfListboxtype | Authored;
+  readonly membername?: string | PdxNumber | boolean | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly scrollbarType?: string | Authored;
+  readonly scrollbar_side?: "Left" | "Right" | "left" | "right" | Authored;
+  readonly single_choice?: boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spacing?: PdxNumber | Authored;
+  readonly step?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly wraparound?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `multiSpriteButtonType` as gui writes it. */
+export interface RuleSetGuiMultispritebuttontype {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfMultispritebuttontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfMultispritebuttontype | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly multiline?: boolean | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `OverlappingElementsBoxType` as gui writes it. */
+export interface RuleSetGuiOverlappingelementsboxtype {
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly direction?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly first_on_top?: boolean | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfOverlappingelementsboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfOverlappingelementsboxtype | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
   readonly navDown?: string | PdxNumber | boolean | Authored;
   readonly navLeft?: string | PdxNumber | boolean | Authored;
   readonly navRight?: string | PdxNumber | boolean | Authored;
   readonly navUp?: string | PdxNumber | boolean | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spacing?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `positionType` as gui writes it. */
+export interface RuleSetGuiPositiontype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfPositiontype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfPositiontype | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `radioButtonGroupType` as gui writes it. */
+export interface RuleSetGuiRadiobuttongrouptype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfRadiobuttongrouptype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfRadiobuttongrouptype | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly radioButton?: PdxValue | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `scrollbargroupType` as gui writes it. */
+export interface RuleSetGuiScrollbargrouptype {
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfScrollbargrouptype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfScrollbargrouptype | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly radioScrollbar?: PdxValue | Authored;
   readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `scrollbarType` as gui writes it. */
+export interface RuleSetGuiScrollbartype {
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly drag?: boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfScrollbartype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfScrollbartype | Authored;
+  readonly leftbutton?: string | PdxNumber | boolean | Authored;
+  readonly lockable?: boolean | Authored;
+  readonly maxValue?: PdxNumber | Authored;
+  readonly minValue?: PdxNumber | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly overlay?: RuleSetOverlayOverlay | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly rangeLimitMax?: PdxNumber | Authored;
+  readonly rangeLimitMaxIcon?: string | PdxNumber | boolean | Authored;
+  readonly rangeLimitMin?: PdxNumber | Authored;
+  readonly rangeLimitMinIcon?: string | PdxNumber | boolean | Authored;
+  readonly rightbutton?: string | PdxNumber | boolean | Authored;
+  readonly scroll_speed?: PdxNumber | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly slider?: string | PdxNumber | boolean | Authored;
+  readonly snappoint?: string | PdxNumber | boolean | Authored;
+  readonly snappoint_center?: string | PdxNumber | boolean | Authored;
+  readonly startValue?: PdxNumber | Authored;
+  readonly stepSize?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly track?: string | PdxNumber | boolean | Authored;
+  readonly useRangeLimit?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `smoothListboxType` as gui writes it. */
+export interface RuleSetGuiSmoothlistboxtype {
+  readonly allwaystransparent?: boolean | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly autohide_scrollbar?: boolean | Authored;
+  readonly background?: string | PdxNumber | boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly dropDown?: string | PdxNumber | boolean | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly heading?: string | PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfSmoothlistboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfSmoothlistboxtype | Authored;
+  readonly membername?: string | PdxNumber | boolean | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly scrollbarType?: string | Authored;
+  readonly scrollbar_side?: "Left" | "Right" | "left" | "right" | Authored;
+  readonly single_choice?: boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly spacing?: PdxNumber | Authored;
+  readonly step?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly wraparound?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `spinnerType` as gui writes it. */
+export interface RuleSetGuiSpinnertype {
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly drag?: boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontal?: PdxNumber | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfSpinnertype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfSpinnertype | Authored;
+  readonly leftbutton?: string | PdxNumber | boolean | Authored;
+  readonly lockable?: boolean | Authored;
+  readonly maxValue?: PdxNumber | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly overlay?: RuleSetOverlayOverlay | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly rightbutton?: string | PdxNumber | boolean | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly startValue?: PdxNumber | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `textboxType` as gui writes it. */
+export interface RuleSetGuiTextboxtype {
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly fixedSize?: boolean | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfTextboxtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfTextboxtype | Authored;
+  readonly maxHeight?: PdxNumber | Authored;
+  readonly maxWidth?: PdxNumber | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly textblock?: PdxValue | Authored;
+  readonly textureFile?: string | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly [key: string]: PdxValue | undefined;
+}
+
+/** `windowType` as gui writes it. */
+export interface RuleSetGuiWindowtype {
+  readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
+  readonly animation_time?: PdxNumber | Authored;
+  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly background?: string | PdxNumber | boolean | Authored;
+  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
+  readonly click_to_front?: boolean | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
+  readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
+  readonly fullScreen?: boolean | Authored;
+  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hide_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontalBorder?: string | PdxNumber | boolean | Authored;
+  readonly horizontalScrollbar?: string | PdxNumber | boolean | Authored;
+  readonly iconType?: RuleSetGuiIcontype | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfWindowtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfWindowtype | Authored;
+  readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
+  readonly listBoxType?: RuleSetGuiListboxtype | Authored;
+  readonly moveable?: boolean | Authored;
+  readonly multiSpriteButtonType?: RuleSetGuiMultispritebuttontype | Authored;
+  readonly name: string | PdxNumber | boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly priority?: PdxNumber | Authored;
+  readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
+  readonly show_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
   readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
   readonly textboxType?: RuleSetGuiTextboxtype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
   readonly verticalBorder?: string | PdxNumber | boolean | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly verticalScrollbar?: string | PdxNumber | boolean | Authored;
   readonly windowType?: RuleSetGuiWindowtype | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
@@ -2586,19 +4755,89 @@ export interface RuleSetMoonInitializerMoonPlanet {
 
 /** `overlay` as overlay writes it. */
 export interface RuleSetOverlayOverlay {
+  readonly actionShortcut?: "accept" | "ACCEPT" | "cancel" | "CANCEL" | "delete" | "DELETE" | "focus_camera" | "FOCUS_CAMERA" | "start" | "START" | "reset" | "RESET" | "track_on_map" | "TRACK_ON_MAP" | "toggle_cloud_save" | "TOGGLE_CLOUD_SAVE" | Authored;
+  readonly alpha?: PdxNumber | Authored;
+  readonly alwaysTransparent?: boolean | Authored;
+  readonly alwaystransparent?: boolean | Authored;
+  readonly borderSize?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly buttonFont?: BitmapfontRef | Authored;
+  readonly buttonText?: string | PdxNumber | boolean | Authored;
+  readonly callback_argument?: string | PdxNumber | boolean | Authored;
+  readonly callback_type?: string | PdxNumber | boolean | Authored;
+  readonly centerPosition?: boolean | Authored;
+  readonly clicksound?: SoundEffectRef | Authored;
+  readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dissableSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly font?: BitmapfontRef | Authored;
+  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly frame?: PdxNumber | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfOverlay | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfOverlay | Authored;
+  readonly luaClick?: string | PdxNumber | boolean | Authored;
+  readonly multiline?: boolean | Authored;
   readonly name: string | PdxNumber | boolean | Authored;
-  readonly overSprite?: SpriteRef | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly no_clicksound?: boolean | Authored;
+  readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly overSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly oversound?: SoundEffectRef | Authored;
+  readonly parent?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
   readonly position?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
+  readonly quadTextureSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly rotation?: PdxNumber | Authored;
+  readonly scale?: PdxNumber | Authored;
+  readonly shortCut?: string | PdxNumber | boolean | Authored;
+  readonly shortcut?: string | PdxNumber | boolean | Authored;
   readonly size?: {
-  readonly x: PdxNumber | Authored;
-  readonly y: PdxNumber | Authored;
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
   readonly [key: string]: PdxValue | undefined;
 } | Authored;
-  readonly spriteType?: SpriteRef | Authored;
+  readonly spriteType?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly text?: string | PdxNumber | boolean | Authored;
+  readonly text_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upSprite?: SpriteRef | PiechartRef | ProgressbartypeRef | "GFX_checkbox" | "GFX_peekpassword" | "GFX_species_piechart_default" | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
+  readonly web_link?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
@@ -5257,41 +7496,130 @@ export interface NspeciesDefinition {
 
 export interface ParagonUiNameTypeDefinition {
   readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly alwaysTransparent?: boolean | Authored;
+  readonly animation_time?: PdxNumber | Authored;
+  readonly animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly autohide_scrollbars?: boolean | Authored;
   readonly background?: RuleSetGuiBackgroundBackground | Authored;
-  readonly borderSize?: RuleSetGuiStandardElementBordersize | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
   readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
   readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
+  readonly click_to_front?: boolean | Authored;
   readonly clipping?: boolean | Authored;
+  readonly closed_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
   readonly defaultSelection?: boolean | Authored;
+  readonly delayedTooltipText?: string | Authored;
+  readonly dontRender?: string | PdxNumber | boolean | Authored;
+  readonly downsound?: SoundEffectRef | Authored;
+  readonly drag_scroll?: boolean | Authored;
   readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
+  readonly dynamic_extra_height?: PdxNumber | Authored;
+  readonly dynamic_extra_height_max?: PdxNumber | Authored;
+  readonly dynamic_extra_y?: PdxNumber | Authored;
+  readonly dynamic_extra_y_max?: PdxNumber | Authored;
   readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
   readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
   readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
   readonly fade_time?: PdxNumber | Authored;
-  readonly format?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly fade_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
   readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
-  readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
-  readonly horizontal?: PdxNumber | boolean | Authored;
+  readonly hide?: boolean | Authored;
+  readonly hide_animation_time?: PdxNumber | Authored;
+  readonly hide_animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly hide_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly hide_sound?: SoundEffectRef | Authored;
+  readonly hint_tag?: string | PdxNumber | boolean | Authored;
+  readonly horizontalScrollbar?: string | PdxNumber | boolean | Authored;
   readonly iconType?: RuleSetGuiIcontype | Authored;
   readonly id?: string | PdxNumber | boolean | Authored;
+  readonly if_resolution?: RuleSetGuiIfContainerwindowtype | Authored;
+  readonly if_scaled_resolution?: RuleSetGuiIfContainerwindowtype | Authored;
   readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
   readonly listBoxType?: RuleSetGuiListboxtype | Authored;
-  readonly maxHeight?: PdxNumber | Authored;
-  readonly maxWidth?: PdxNumber | Authored;
+  readonly margin?: {
+  readonly bottom?: PdxNumber | Authored;
+  readonly left?: PdxNumber | Authored;
+  readonly right?: PdxNumber | Authored;
+  readonly top?: PdxNumber | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly movable?: boolean | Authored;
+  readonly moveable?: boolean | Authored;
+  readonly navDown?: string | PdxNumber | boolean | Authored;
+  readonly navLeft?: string | PdxNumber | boolean | Authored;
+  readonly navRight?: string | PdxNumber | boolean | Authored;
+  readonly navUp?: string | PdxNumber | boolean | Authored;
+  readonly open_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
-  readonly position?: RuleSetGuiStandardElementPosition | Authored;
-  readonly positionType?: RuleSetGuiPositiontype | Authored;
-  readonly scale?: PdxNumber | Authored;
+  readonly origo?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip?: string | PdxNumber | boolean | Authored;
+  readonly pdx_tooltip_anchor_offset?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly pdx_tooltip_anchor_orientation?: "BOTTOM" | "bottom" | "CENTER" | "center" | "CENTERED_LEFT" | "centered_left" | "CENTERED_UP" | "centered_up" | "CENTERED_UP_BY_LINE" | "centered_up_by_line" | "CENTERUP" | "centerup" | "CENTER_CENTER" | "center_center" | "CENTER_LEFT" | "center_left" | "CENTER_RIGHT" | "center_right" | "CENTER_UP" | "center_up" | "CENTRE" | "centre" | "LEFT_UP" | "left_up" | "RIGHT_DOWN" | "right_down" | "TOP" | "top" | "UPPER_CENTER" | "upper_center" | "CENTER_DOWN" | "center_down" | "LEFT" | "left" | "LOWER_LEFT" | "lower_left" | "LOWER_RIGHT" | "lower_right" | "RIGHT" | "right" | "TOP_LEFT" | "top_left" | "UPPER_LEFT" | "upper_left" | "UPPER_RIGHT" | "upper_right" | "vertical" | "VERTICAL" | Authored;
+  readonly pdx_tooltip_delayed?: string | Authored;
+  readonly peek_check_size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_check_top_left?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly peek_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly respect_parent_boundaries?: boolean | Authored;
+  readonly scroll_wheel_factor?: PdxNumber | Authored;
   readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly size?: RuleSetGuiStandardElementSize | RuleSetGuiStandardElementSize2 | Authored;
+  readonly show_animation_time?: PdxNumber | Authored;
+  readonly show_animation_type?: "smoothstep" | "SMOOTHSTEP" | "accelerated" | "ACCELERATED" | "decelerated" | "DECELERATED" | "linear" | "LINEAR" | Authored;
+  readonly show_position?: {
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
+  readonly show_sound?: SoundEffectRef | Authored;
+  readonly size?: {
+  readonly height?: PdxNumber | `${number}%` | Authored;
+  readonly width?: PdxNumber | `${number}%` | Authored;
+  readonly x?: PdxNumber | `${number}%` | Authored;
+  readonly y?: PdxNumber | `${number}%` | Authored;
+  readonly [key: string]: PdxValue | undefined;
+} | Authored;
   readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
+  readonly smooth_scrolling?: boolean | Authored;
   readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
-  readonly textboxType?: RuleSetGuiTextboxtype | Authored;
-  readonly vertical_alignment?: "centre" | "CENTRE" | "center" | "CENTER" | "top" | "TOP" | "bottom" | "BOTTOM" | Authored;
-  readonly windowType?: RuleSetGuiWindowtype | Authored;
+  readonly tooltip?: string | Authored;
+  readonly tooltipText?: string | Authored;
+  readonly tooltip_mode_enabled?: boolean | Authored;
+  readonly upsound?: SoundEffectRef | Authored;
+  readonly verticalScrollbar?: string | PdxNumber | boolean | Authored;
   readonly [key: string]: PdxValue | undefined;
 }
 
@@ -8257,22 +10585,21 @@ export interface GraphicalCultureDefinition {
 
 export interface GuiTypeDefinition {
   readonly OverlappingElementsBoxType?: RuleSetGuiOverlappingelementsboxtype | Authored;
-  readonly browserType?: RuleSetGuiBrowsertype | Authored;
-  readonly buttonType?: RuleSetGuiButtonButtontype | Authored;
-  readonly checkboxType?: RuleSetGuiCheckboxtype | Authored;
   readonly containerWindowType?: RuleSetGuiContainerwindowtype | Authored;
+  readonly curveGraphType?: RuleSetGuiCurvegraphtype | Authored;
   readonly dropDownBoxType?: RuleSetGuiDropdownboxtype | Authored;
+  readonly dropDownMenuType?: RuleSetGuiDropdownmenutype | Authored;
   readonly editBoxType?: RuleSetGuiEditboxtype | Authored;
-  readonly effectButtonType?: RuleSetGuiButtonEffectbuttontype | Authored;
   readonly extendedScrollbarType?: RuleSetGuiExtendedscrollbartype | Authored;
-  readonly gridBoxType?: RuleSetGuiGridboxtype | Authored;
   readonly guiButtonType?: RuleSetGuiButtonGuibuttontype | Authored;
   readonly iconType?: RuleSetGuiIcontype | Authored;
   readonly instantTextboxType?: RuleSetGuiInstanttextboxtype | Authored;
+  readonly layout?: RuleSetGuiLayout | Authored;
   readonly listBoxType?: RuleSetGuiListboxtype | Authored;
   readonly positionType?: RuleSetGuiPositiontype | Authored;
+  readonly radioButtonGroupType?: RuleSetGuiRadiobuttongrouptype | Authored;
   readonly scrollbarType?: RuleSetGuiScrollbartype | Authored;
-  readonly smoothListboxType?: RuleSetGuiSmoothlistboxtype | Authored;
+  readonly scrollbargroupType?: RuleSetGuiScrollbargrouptype | Authored;
   readonly spinnerType?: RuleSetGuiSpinnertype | Authored;
   readonly textboxType?: RuleSetGuiTextboxtype | Authored;
   readonly windowType?: RuleSetGuiWindowtype | Authored;
@@ -10012,7 +12339,6 @@ export interface PrescriptedCountryDefinition {
   readonly portrait: PortraitRef | PortraitGroupRef | Authored;
   readonly ruler_title?: string | Authored;
   readonly ruler_title_female?: string | Authored;
-  readonly ruler_title_male?: string | Authored;
   readonly texture: PdxNumber | Authored;
   readonly trait?: TraitRef | Authored;
   readonly [key: string]: PdxValue | undefined;

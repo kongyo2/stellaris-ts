@@ -225,12 +225,25 @@ function valueType(context: RenderContext, value: ValueRule, depth: number, scop
     }
     case "script-value":
       return "number | string";
+    case "rule-set-reference": {
+      // A member named outright is the block that member describes: a
+      // window's `iconType` is an icon, and no word. Named, so that a window
+      // holding windows is one interface that refers to itself.
+      const members: readonly RuleSetDefinition[] =
+        value.name === undefined
+          ? []
+          : context.model.ruleSets.filter((member) => member.family === value.family && member.name === value.name);
+      return members.length === 0
+        ? "string"
+        : mergeTypes([
+            ...new Set(members.map((member, index) => ruleSetType(context, value.family, member, scope, index + 1))),
+          ]);
+    }
     case "modifier-reference":
     case "scope-reference":
     case "scope-group-reference":
     case "value-set":
     case "named-value":
-    case "rule-set-reference":
     case "rule-set-key-reference":
       return "string";
     default:

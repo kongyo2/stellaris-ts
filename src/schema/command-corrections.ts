@@ -1,4 +1,5 @@
 import { EnumId, ScopeId } from "./catalog.js";
+import { GUI_FAMILIES, guiRuleSets } from "./gui-types.js";
 import { block, enumRef, field, literal, occurs, oneOf, scopeRef } from "./ir.js";
 import type { EntryRule, FieldRule, RuleSetDefinition, ScriptCommandDefinition, ValueRule } from "./ir.js";
 
@@ -124,35 +125,40 @@ const FOUND_BY_METHOD: ReadonlySet<string> = new Set([
 ]);
 
 export function withRuleSetCorrections(ruleSets: readonly RuleSetDefinition[]): readonly RuleSetDefinition[] {
-  return ruleSets.flatMap((rule): readonly RuleSetDefinition[] => {
-    if (rule.family !== "fleet_action" || rule.name === undefined) {
-      return [rule];
-    }
+  // The elements of the interface are the executable's own readers of them,
+  // written out in `gui-types.ts`: what the port said of those families is
+  // not read at all.
+  return [...ruleSets.filter((rule) => !GUI_FAMILIES.has(rule.family)).flatMap(corrected), ...guiRuleSets];
+}
 
-    if (rule.name === "change_stance") {
-      return [
-        {
-          ...rule,
-          value: withFields(rule.value, (entry) =>
-            entry.key === "stance" ? [{ ...entry, key: "fleet_stance" }] : [entry],
-          ),
-        },
-      ];
-    }
+function corrected(rule: RuleSetDefinition): readonly RuleSetDefinition[] {
+  if (rule.family !== "fleet_action" || rule.name === undefined) {
+    return [rule];
+  }
 
-    if (!FOUND_BY_METHOD.has(rule.name) || rule.value.kind !== "block") {
-      return [rule];
-    }
+  if (rule.name === "change_stance") {
+    return [
+      {
+        ...rule,
+        value: withFields(rule.value, (entry) =>
+          entry.key === "stance" ? [{ ...entry, key: "fleet_stance" }] : [entry],
+        ),
+      },
+    ];
+  }
 
-    const read: RuleSetDefinition = {
-      ...rule,
-      value: block([
-        ...rule.value.entries,
-        field("method", oneOf(literal("closest"), literal("random")), occurs.optional),
-      ]),
-    };
-    const alias: string | undefined = FINDERS[rule.name];
+  if (!FOUND_BY_METHOD.has(rule.name) || rule.value.kind !== "block") {
+    return [rule];
+  }
 
-    return alias === undefined ? [read] : [read, { ...read, name: alias }];
-  });
+  const read: RuleSetDefinition = {
+    ...rule,
+    value: block([
+      ...rule.value.entries,
+      field("method", oneOf(literal("closest"), literal("random")), occurs.optional),
+    ]),
+  };
+  const alias: string | undefined = FINDERS[rule.name];
+
+  return alias === undefined ? [read] : [read, { ...read, name: alias }];
 }

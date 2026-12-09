@@ -15,10 +15,13 @@ import {
   vanillaAiBudgetCategories,
   vanillaAiParentExpenditure,
   vanillaAiParentUpkeep,
+  vanillaGuiElements,
+  vanillaHorizontalScrollbars,
   vanillaPolicyOptions,
 } from "../../src/generated/vanilla/script-facts.js";
 import { foldedPath, namedFiles } from "../../src/schema/file-references.js";
 import { localisationKey } from "../../src/schema/ir.js";
+import type { GuiElement } from "../../src/schema/load-facts.js";
 import {
   engineCommandNames,
   loadBlockOfEntries,
@@ -953,6 +956,20 @@ export async function checkConformance(
     }
     return set;
   };
+  // The elements the interface keeps by name, as its table folds one.
+  let guiByName: Map<string, GuiElement> | undefined;
+  const vanillaGui = (): ReadonlyMap<string, GuiElement> => {
+    if (guiByName === undefined) {
+      guiByName = new Map<string, GuiElement>();
+      const horizontal: ReadonlySet<string> = new Set(vanillaHorizontalScrollbars);
+      for (const [kind, names] of Object.entries(vanillaGuiElements)) {
+        for (const name of names) {
+          guiByName.set(name.toLowerCase(), { name, kind, horizontal: horizontal.has(name) });
+        }
+      }
+    }
+    return guiByName;
+  };
   const loadContext: LoadCheckContext = {
     defines: (type: string, id: string): boolean => known(type)?.has(id) === true,
     ids: (type: string): readonly string[] => vanillaIdsByType[type] ?? [],
@@ -970,6 +987,7 @@ export async function checkConformance(
           : undefined,
     policyOptions: (policy: string): readonly string[] | undefined =>
       Object.hasOwn(vanillaPolicyOptions, policy) ? vanillaPolicyOptions[policy] : undefined,
+    guiElement: (name: string): GuiElement | undefined => vanillaGui().get(name.toLowerCase()),
     budgetUse: (category: string) =>
       known("economic_category")?.has(category) === true
         ? {

@@ -199,8 +199,8 @@ function usage(): string {
   return [
     "Usage: stellaris-ts <command> <entry>",
     "",
-    "  check <entry> [--language]          Validate without writing anything.",
-    "  build <entry> [--out] [--language]  Validate, then write into the mod folder.",
+    "  check <entry> [--language] [--with]          Validate without writing anything.",
+    "  build <entry> [--out] [--language] [--with]  Validate, then write into the mod folder.",
     "  explain [code]                      Say what a diagnostic code means and what to change; all codes when none is given.",
     "  --version                           Print the version and the game it checks against.",
     "",
@@ -209,6 +209,7 @@ function usage(): string {
     "build exits 1 when a file of the last build could not be removed (STUCK), as when the game holds it open.",
     "--language may be repeated, and takes `japanese` or `l_japanese`. Defaults to English.",
     "--format json prints the report of check or build as one JSON document instead of lines.",
+    "--with <entry> names the module of a mod this one builds on, one of its dependencies: what that mod defines counts as defined, and none of it is checked. May be repeated.",
   ].join("\n");
 }
 
@@ -216,6 +217,8 @@ interface Options {
   readonly languages: readonly string[];
   readonly out: string | undefined;
   readonly format: "json" | "text";
+  /** The modules of the mods this one builds on, each given with `--with`. */
+  readonly dependencies: readonly string[];
   /** What was written without a `--`: the entry, and anything after it. */
   readonly positionals: readonly string[];
   readonly help: boolean;
@@ -239,6 +242,7 @@ interface Options {
  */
 function parseOptions(rest: readonly string[]): { readonly options: Options } | { readonly error: string } {
   const languages: string[] = [];
+  const dependencies: string[] = [];
   const positionals: string[] = [];
   let out: string | undefined;
   let format: "json" | "text" = "text";
@@ -292,6 +296,16 @@ function parseOptions(rest: readonly string[]): { readonly options: Options } | 
       continue;
     }
 
+    if (name === "--with") {
+      if (value === undefined || value.length === 0) {
+        return {
+          error: "--with needs the module of a mod this one builds on after it, such as `--with ./main-mod.ts`.",
+        };
+      }
+      dependencies.push(value);
+      continue;
+    }
+
     if (name === "--format") {
       if (value !== "json" && value !== "text") {
         return { error: "--format takes json or text." };
@@ -312,7 +326,7 @@ function parseOptions(rest: readonly string[]): { readonly options: Options } | 
     };
   }
 
-  return { options: { languages: normalised, out, format, positionals, help } };
+  return { options: { languages: normalised, out, format, dependencies, positionals, help } };
 }
 
 export async function run(argv: readonly string[]): Promise<number> {
@@ -383,9 +397,19 @@ export async function run(argv: readonly string[]): Promise<number> {
   }
 
   const mod: Mod = await loadMod(entry);
+  // The mods it builds on, loaded as it is and only read: none is checked,
+  // written or counted.
+  const dependencies: Mod[] = [];
+  for (const path of options.dependencies) {
+    // oxlint-disable-next-line no-await-in-loop -- one module after another, in the order given
+    dependencies.push(await loadMod(path));
+  }
   const plan: EmitPlan = emit(mod);
   const diagnostics: readonly Diagnostic[] = [
-    ...validate(mod, options.languages.length === 0 ? {} : { languages: options.languages }).map(fromValidation),
+    ...validate(mod, {
+      ...(options.languages.length === 0 ? {} : { languages: options.languages }),
+      ...(dependencies.length === 0 ? {} : { dependencies }),
+    }).map(fromValidation),
     ...plan.diagnostics.map(fromEmit),
   ];
   const json: boolean = options.format === "json";
