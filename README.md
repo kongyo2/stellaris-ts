@@ -153,6 +153,14 @@ npx stellaris-ts explain wrong-scope  # what a code means, and what to change
 npx stellaris-ts --version            # and the game build it checks against
 ```
 
+`--with ./main-mod.ts` checks a mod together with one it builds on: what the
+mod named there defines counts as defined, its scripted effects, its strings,
+its interface elements, and none of it is checked or written. It is for the
+mods a mod names in its `dependencies`, and may be repeated; `validate` takes
+the same as `dependencies: [mainMod]`. A mod given this way that
+`dependencies` does not name is reported, since nothing else makes the game
+load it first.
+
 `--language japanese` checks the strings a definition needs in Japanese rather
 than English; repeat it, or write `--language english,japanese`, to check more
 than one. Options may stand before or after the entry. `validate` takes the
@@ -265,6 +273,31 @@ What it reports:
 - a name the game builds and cannot find: the entity a ship size is drawn
   with, `<key>_entity` when it names none, and the sprite
   `GFX_<key>_outliner_icon` the outliner shows a megastructure by;
+- in the interface, a key the game's own reader of the element does not take,
+  and one it takes that the base game never writes: each element of a `.gui`
+  file is read by a function of the executable of its own, so `maxHeight` in a
+  window is an `Unexpected token` and `drag_scroll` there is a key, read as a
+  yes or no. Written as the list of mouse buttons other games on the same code
+  take, `drag_scroll = { left middle }`, it is a `Malformed token` whose
+  closing brace ends the window early and `guiTypes` after it, and the rest
+  of the file is lost;
+- an element written where the game builds none: a `buttonType` straight in
+  `guiTypes`, a `guiButtonType` in a window, a window's scrollbar in the
+  `dropDownBoxType` rather than in its `expandedWindow`;
+- a window's `verticalScrollbar` or `horizontalScrollbar` that names anything
+  but an `extendedScrollbarType` of the base game or the mod — a
+  `scrollbarType`, the kind a list box takes, among them. The game logs
+  `Failed to create extendedScrollbarType` when it builds the window, which
+  then has no bar, and what lies beyond its edge cannot be reached; a vertical
+  bar named where a horizontal one belongs; a window that scrolls and has no
+  `background`, which is what takes the wheel; `moveable` beside
+  `drag_scroll`, of which the game keeps neither;
+- two elements of one name in one window, whatever kind each is and however
+  the name is cased, of which the game drops the second; an element with no
+  name; an element declared in `guiTypes` under a name the base game's
+  interface already uses, which takes that element's place wherever the game
+  builds it; a second `track` in a scrollbar or a second `expandedWindow` in a
+  drop-down, which the game reads as keys of the element around it;
 - a required field the definition has not got;
 - a parameter a scripted trigger or effect does not take;
 - a string a definition needs or names that neither the mod nor the base game
@@ -338,7 +371,11 @@ definition is read by a function of the executable that switches on the key,
 and following that switch for every keyword the executable registers gives
 the keys each reader takes: the ones the ported rules declared and no reader
 takes are gone, and the ones a reader takes that the base game never happens
-to write are accepted. So are the triggers and effects themselves: the game
+to write are accepted. The 27 elements of the interface are read by code of
+their own, and are held to it the same way: the base game's 178 `.gui` files
+write no key their readers do not take, and what the game logs about a
+window — a scrollbar it cannot build, two elements of one name — was read
+back from its log after loading a mod that makes each mistake. So are the triggers and effects themselves: the game
 prints the ones its executable registers each time it starts, and the commands
 declared here are those and no others.
 

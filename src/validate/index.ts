@@ -14,6 +14,8 @@ import {
   vanillaAiParentExpenditure,
   vanillaAiParentUpkeep,
   vanillaEconomicPlanSubplans,
+  vanillaGuiElements,
+  vanillaHorizontalScrollbars,
   vanillaPolicyOptions,
   vanillaScriptIds,
   vanillaScriptedVariables,
@@ -52,9 +54,11 @@ import {
 } from "../schema/load-checks.js";
 import {
   categoryBudgetUse,
+  guiElementsOf,
   policyOptionsOf,
   subplansOf,
   type CategoryBudgetUse,
+  type GuiElement,
   type Subplan,
 } from "../schema/load-facts.js";
 import { engineFixedEnums } from "../schema/merged-types.js";
@@ -130,6 +134,23 @@ export interface ValidationOptions {
    */
   readonly languages?: readonly string[];
   readonly model?: SchemaModel;
+  /**
+   * The mods this one builds on: the ones its `dependencies` name, which the
+   * game loads before it.
+   *
+   * What they define counts as defined here — their ids, the scripted effects
+   * and triggers a call may name, the strings and the files they ship, the
+   * modifiers and the enum members their definitions bring into existence —
+   * and nothing of theirs is checked or reported: each is checked as a mod of
+   * its own. Without them a button that calls a scripted effect of the mod it
+   * extends is told the effect is no key, which is right for what could be
+   * seen and wrong for what the game loads.
+   *
+   * One that this mod's `dependencies` do not name is reported: the game
+   * loads mods in the order of their names unless told otherwise, and what
+   * a mod builds on has to be loaded first.
+   */
+  readonly dependencies?: readonly Mod[];
 }
 
 function compareOrdinal(left: string, right: string): number {
@@ -2446,8 +2467,28 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
   const strings = new Map<string, Set<string>>();
   const seen = new Set<string>();
 
-  // A replacement is a string the game reads like any other, only last.
-  for (const set of [mod.localisation, mod.localisationReplacements]) {
+  const dependencies: readonly Mod[] = options.dependencies ?? [];
+  const declared: readonly string[] = mod.options.dependencies ?? [];
+
+  for (const dependency of dependencies) {
+    if (!declared.includes(dependency.options.name)) {
+      diagnostics.push({
+        severity: "warning",
+        code: "undeclared-dependency",
+        message: `This mod is checked against what ${dependency.options.name} defines, and its dependencies do not name ${dependency.options.name}. The game loads mods in the order of their names unless one says which it comes after: write dependencies: [${JSON.stringify(dependency.options.name)}] in defineMod, or what it defines may be read after what uses it.`,
+        definition: "dependencies",
+        path: "",
+      });
+    }
+  }
+
+  // A replacement is a string the game reads like any other, only last. A
+  // string a dependency ships is there as well.
+  for (const set of [
+    ...dependencies.flatMap((dependency) => [dependency.localisation, dependency.localisationReplacements]),
+    mod.localisation,
+    mod.localisationReplacements,
+  ]) {
     for (const [language, entries] of set) {
       const bucket: Set<string> = strings.get(language) ?? new Set<string>();
       for (const entry of entries) {
@@ -2471,8 +2512,19 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
     ...mod.definitions,
     ...rawDefinitions(model, mod.files, parsedFiles),
   ];
+  // What the mods this one builds on define: known, and not checked.
+  const dependencyFiles: ReadonlyMap<string, Document> = parseRawFiles(
+    dependencies.flatMap((dependency) => dependency.files),
+  );
+  const dependencyDefinitions: readonly DefinitionRecord[] = dependencies.flatMap((dependency) => [
+    ...dependency.definitions,
+    ...rawDefinitions(model, dependency.files, dependencyFiles),
+  ]);
   const ownIds: Record<string, string[]> = rawFileIds(model, parsedFiles);
-  for (const definition of mod.definitions) {
+  for (const [type, ids] of Object.entries(rawFileIds(model, dependencyFiles))) {
+    (ownIds[type] ??= []).push(...ids);
+  }
+  for (const definition of [...dependencies.flatMap((dependency) => dependency.definitions), ...mod.definitions]) {
     (ownIds[definition.type] ??= []).push(definition.id);
   }
   const idsByType: Readonly<Record<string, readonly string[]>> = mergeIdsByType(vanillaIdsByType, ownIds);
@@ -2480,10 +2532,11 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
   // chain brings its counters into existence the same way it brings modifiers.
   const ownEnumMembers: Readonly<Record<string, readonly string[]>> = withOwnEnumMembers(
     model,
-    mod.definitions,
-    parsedFiles,
+    [...dependencies.flatMap((dependency) => dependency.definitions), ...mod.definitions],
+    new Map([...dependencyFiles, ...parsedFiles]),
   );
-  const fileExists: (path: string) => boolean = fileLookup(mod);
+  const lookups: readonly ((path: string) => boolean)[] = [mod, ...dependencies].map((each) => fileLookup(each));
+  const fileExists = (path: string): boolean => lookups.some((lookup) => lookup(path));
   const idSets = new Map<string, ReadonlySet<string>>();
   const known = (type: string): ReadonlySet<string> | undefined => {
     const ids: readonly string[] | undefined = idsByType[type];
@@ -2545,15 +2598,65 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
       }
       return known("model_mesh")?.has(mesh) === true ? [] : undefined;
     },
+    guiElement: (name: string): GuiElement | undefined => guiElements.get(name.toLowerCase()),
   };
+  // The elements the interface keeps by name, as its table folds a name: the
+  // base game's, and the mod's own over them, since the last element read of
+  // a name is the one the name finds and which file is read last is the mod's
+  // to choose. Not the base game's where the mod hides the directory.
+  const guiElements = new Map<string, GuiElement>();
+  /** The names of the mod's own elements already seen, lower-cased. */
+  const replacedElements = new Set<string>();
+  if (!hiddenDirectories.has("interface")) {
+    const horizontal: ReadonlySet<string> = new Set(vanillaHorizontalScrollbars);
+    for (const [kind, names] of Object.entries(vanillaGuiElements)) {
+      for (const name of names) {
+        guiElements.set(name.toLowerCase(), { name, kind, horizontal: horizontal.has(name) });
+      }
+    }
+  }
+  for (const definition of dependencyDefinitions) {
+    if (definition.type === "gui_type") {
+      for (const element of guiElementsOf(loadBlockOf(definition.body))) {
+        guiElements.set(element.name.toLowerCase(), element);
+      }
+    }
+  }
+  for (const definition of definitions) {
+    if (definition.type !== "gui_type") {
+      continue;
+    }
+    for (const element of guiElementsOf(loadBlockOf(definition.body))) {
+      const taken: GuiElement | undefined = guiElements.get(element.name.toLowerCase());
+      // One of the base game's, or of a mod this one builds on: an element of
+      // the mod's own declared twice is the mod's to arrange.
+      if (taken !== undefined && !replacedElements.has(element.name.toLowerCase())) {
+        diagnostics.push({
+          severity: "warning",
+          code: "replaces-vanilla-definition",
+          message: `${element.name} is the name of an element of the interface that is already declared, as a ${taken.kind}. The interface keeps one element under a name, whatever kind it is and however the name is cased, and the last one read takes the place: this one is built wherever the game builds ${taken.name}, if its file is read after the other's. Files are read in the order of their names; choose another name unless replacing is meant.`,
+          definition: definition.id,
+          path: element.kind,
+        });
+      }
+      replacedElements.add(element.name.toLowerCase());
+    }
+  }
+  for (const definition of definitions) {
+    if (definition.type === "gui_type") {
+      for (const element of guiElementsOf(loadBlockOf(definition.body))) {
+        guiElements.set(element.name.toLowerCase(), element);
+      }
+    }
+  }
   const meshAnimations: ReadonlyMap<string, ReadonlySet<string> | null> = ownMeshAnimations(
-    mod.definitions,
-    parsedFiles,
+    [...dependencies.flatMap((dependency) => dependency.definitions), ...mod.definitions],
+    new Map([...dependencyFiles, ...parsedFiles]),
   );
   // `undefined` for a category that holds script this cannot read through and
   // does not itself say yes: an `inline_script` may say it, so nothing is known.
   const ownBudgetUse = new Map<string, CategoryBudgetUse | undefined>();
-  for (const definition of definitions) {
+  for (const definition of [...dependencyDefinitions, ...definitions]) {
     if (definition.type === "economic_category") {
       const category: LoadBlock = loadBlockOf(definition.body);
       const use: CategoryBudgetUse = categoryBudgetUse(category);
@@ -2563,7 +2666,7 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
   // `undefined` for a policy that holds script this cannot read through: an
   // `inline_script` may add options, so the list would be a part of one.
   const ownPolicyOptions = new Map<string, readonly string[] | undefined>();
-  for (const definition of definitions) {
+  for (const definition of [...dependencyDefinitions, ...definitions]) {
     if (definition.type === "policy") {
       const policy: LoadBlock = loadBlockOf(definition.body);
       const before: readonly string[] | undefined = ownPolicyOptions.has(definition.id)
@@ -2614,7 +2717,7 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
     inVariant: () => false,
     noScope: undefined,
     scripted: new Map(
-      definitions
+      [...dependencyDefinitions, ...definitions]
         .filter((definition) => definition.type === "scripted_effect" || definition.type === "scripted_trigger")
         .map((definition) => [`${definition.type.replace(/^scripted_/u, "")}:${definition.id}`, definition]),
     ),

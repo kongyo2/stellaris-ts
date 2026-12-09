@@ -14,7 +14,6 @@ import {
   oneOf,
   primitive,
   replaceScope,
-  ruleSetEntries,
   scriptValue,
   triggerEntries,
   typeKey,
@@ -22,6 +21,7 @@ import {
   whenVariant,
 } from "./ir.js";
 import { DefinitionTypeId, ScopeId } from "./catalog.js";
+import { guiWindowEntries } from "./gui-types.js";
 import { vanillaFieldCorrections, vanillaOptionalFields } from "./vanilla-corrections.js";
 import type { DefinitionType, EntryRule } from "./ir.js";
 
@@ -82,16 +82,9 @@ export const definitionCorrections: Readonly<Record<string, readonly EntryRule[]
     field("prio_districts", block([item(typeRef("district"), occurs.any)]), occurs.optional),
     field("should_ai_use_job_micro", primitive("boolean"), occurs.optional),
   ],
-  // vanilla 4.4.6: interface/paragon_ui_types.gui; the reusable block is a containerWindowType body.
-  Paragon_UI_NAME_type: [
-    field("name", primitive("scalar"), occurs.one),
-    field("clipping", primitive("boolean"), occurs.optional),
-    field("fade_time", primitive("integer"), occurs.optional),
-    ruleSetEntries("gui_background"),
-    ruleSetEntries("gui"),
-    ruleSetEntries("gui_button"),
-    ruleSetEntries("gui_standard_element"),
-  ],
+  // vanilla 4.4.6: interface/paragon_ui_types.gui; the reusable block is a
+  // containerWindowType, and takes what the reader of one takes.
+  Paragon_UI_NAME_type: guiWindowEntries,
   // vanilla 4.4.6: common/governments/civics; standalone view of each nested swap_type block.
   swapped_civic: [
     whenVariant("localised", [field("name", primitive("scalar"), occurs.one)]),

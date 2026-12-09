@@ -106,6 +106,46 @@ export function policyOptionsOf(policy: LoadBlock): readonly string[] {
   });
 }
 
+/** One element of the interface, as the whole interface keeps it by name. */
+export interface GuiElement {
+  /** The name it is kept by. */
+  readonly name: string;
+  /** The word it is declared with, lower-cased: `extendedscrollbartype`, `containerwindowtype`. */
+  readonly kind: string;
+  /** It says `horizontal = yes`: what tells a horizontal `extendedScrollbarType` from a vertical one. */
+  readonly horizontal: boolean;
+}
+
+/**
+ * The elements a `guiTypes` block declares, in written order.
+ *
+ * Each is kept by its name in one table for the whole interface, whatever
+ * kind it is and whichever file it came from (`0x1c12350` in the 4.5.4
+ * executable). The table folds case as it goes down a name, and an element
+ * put under a name that is taken takes its place (`0x1bbe780`): the last one
+ * read is the one a name finds.
+ */
+export function guiElementsOf(body: LoadBlock): readonly GuiElement[] {
+  const found: GuiElement[] = [];
+
+  for (const entry of body.entries) {
+    if (entry.key === undefined || entry.value.kind !== "block") {
+      continue;
+    }
+    const name: string | undefined = lastScalar(entry.value, "name");
+    if (name === undefined || name.length === 0) {
+      continue;
+    }
+    found.push({
+      name,
+      kind: entry.key.toLowerCase(),
+      horizontal: lastScalar(entry.value, "horizontal")?.toLowerCase() === "yes",
+    });
+  }
+
+  return found;
+}
+
 /** An `id` a trigger or an effect registers, where it is written. */
 export interface ScriptId {
   readonly family: "effect" | "trigger";

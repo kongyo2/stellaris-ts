@@ -28,8 +28,11 @@ const MINIMUMS: SchemaStructuralMinimums = {
   // commands, and left the count when they left `commands.ts`.
   triggerCommands: 1124,
   effectCommands: 1171,
-  // every non-script alias family
-  ruleSets: 187,
+  // every non-script alias family. The corpus wrote 73 for the elements of the
+  // interface, by shared families of keys; those are now the 27 elements the
+  // executable's own readers take, each beside what it takes under an
+  // `if_resolution`: the 54 of `gui-types.ts`.
+  ruleSets: 173,
   // the global inline_script macro
   macros: 1,
 };

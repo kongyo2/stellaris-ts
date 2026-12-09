@@ -10,6 +10,7 @@ export type DiagnosticCode =
   | "collision-check-skipped"
   | "conflicting-fields"
   | "duplicate-definition"
+  | "duplicate-element"
   | "duplicate-field"
   | "duplicate-file"
   | "duplicate-script-id"
@@ -24,7 +25,9 @@ export type DiagnosticCode =
   | "malformed-mod-id"
   | "malformed-supported-version"
   | "malformed-token"
+  | "misdirected-scrollbar"
   | "mismatched-event-trigger"
+  | "missing-background"
   | "missing-building-sets"
   | "missing-category"
   | "missing-description"
@@ -44,6 +47,7 @@ export type DiagnosticCode =
   | "reserved-mod-id"
   | "scopeless-event"
   | "shadows-engine-name"
+  | "undeclared-dependency"
   | "unexpected-block"
   | "unexpected-comparison"
   | "unexpected-value-list"
@@ -84,7 +88,7 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
   },
   "conflicting-fields": {
     summary:
-      "Two fields the game does not take together, such as an option's trigger beside its exclusive_trigger; it logs the pair and keeps one.",
+      "Two fields the game does not take together, such as an option's trigger beside its exclusive_trigger, or a window's moveable beside its drag_scroll; it logs the pair and keeps one or neither.",
     fix: "Keep the one that says what is meant and remove the other.",
   },
   "duplicate-definition": {
@@ -92,9 +96,14 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
       "The mod defines one id twice. The game keeps one of the two — the last it reads for most types, the first for events — and the message says which.",
     fix: "Give one of them another id, or remove the one that is not kept.",
   },
+  "duplicate-element": {
+    summary:
+      "Two elements of one name in one window of the interface, whatever kind each is and without regard to case. A window keeps what it holds by name, so the game logs the second as a duplicate and drops it.",
+    fix: "Give each element of the window its own name.",
+  },
   "duplicate-field": {
     summary:
-      "A field written twice where the game reads it once and logs the second, such as two potential blocks in one subplan.",
+      "A field written twice where the game reads it once and logs the second, such as two potential blocks in one subplan or two expandedWindow blocks in one dropDownBoxType.",
     fix: "Merge the two blocks into one; all() keeps separate conditions apart inside it.",
   },
   "duplicate-file": {
@@ -157,10 +166,20 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
       "A value the game's reader of that block cannot take and logs as Malformed token: a merge_fleet action given a target, which its reader reads again as allow_ftl.",
     fix: "Remove the field; the message says what the reader does with it.",
   },
+  "misdirected-scrollbar": {
+    summary:
+      "A window's verticalScrollbar names an extendedScrollbarType that says horizontal = yes, or its horizontalScrollbar one that does not. The game logs the bar as faulty when it builds the window.",
+    fix: "Name a bar of the right direction (right_vertical_slider, bottom_horizontal_slider), or set horizontal in the one the mod declares.",
+  },
   "mismatched-event-trigger": {
     summary:
       "An event's mean_time_to_happen, weight_multiplier or is_triggered_only does not fit how it is fired: a mean time in a triggered event, a weight in one that is not, or is_triggered_only written after either — the game reads an event's fields in order.",
     fix: "Write is_triggered_only first, and keep only the field that belongs to how the event is fired.",
+  },
+  "missing-background": {
+    summary:
+      "A window of the interface that names a scrollbar and has no background. The game logs that it uses a scrollbar but has no background: a window's backgrounds are what take the wheel and the drag.",
+    fix: 'Add a background = { name = "background" quadTextureSprite = "GFX_…" } to the window; a transparent sprite will do.',
   },
   "missing-building-sets": {
     summary: "A building in no building_sets: no zone's slots admit it, so it can never be built.",
@@ -176,7 +195,8 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
     fix: "Add the name, desc or custom_tooltip the message names.",
   },
   "missing-field": {
-    summary: "A field the definition's type requires is absent.",
+    summary:
+      "A field the definition's type requires is absent, or an element of the interface has no name: the game keeps every element by its name and logs one that has none.",
     fix: "Add the field. If the base game's own definitions omit it too, that is a fault in this library's schema worth reporting.",
   },
   "missing-file": {
@@ -218,7 +238,7 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
   },
   "replaces-vanilla-definition": {
     summary:
-      "The id is also the base game's. The game keeps the last definition it reads, and the mod's default file sorts after the base game's, so this replaces it whole.",
+      "The id is also the base game's. The game keeps the last definition it reads, and the mod's default file sorts after the base game's, so this replaces it whole. The same of an element of the interface: one is kept under each name, the last one read.",
     fix: "Nothing, when replacing is the intent — copy every field that should stay. Otherwise choose another id.",
   },
   "replaces-vanilla-directory": {
@@ -249,6 +269,11 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
     summary:
       "A scripted effect or trigger named as a command the game itself provides, or a static modifier named as a modifier. The game logs that it overwrites an existing one.",
     fix: "Rename it, with the mod's prefix.",
+  },
+  "undeclared-dependency": {
+    summary:
+      "A mod handed to the check as one this mod builds on (validate's dependencies, --with on the command line) that the mod's own dependencies do not name. The game loads mods in the order of their names unless one says which it comes after.",
+    fix: "Name it in dependencies in defineMod, by the exact name of its descriptor.",
   },
   "unexpected-block": {
     summary:
@@ -331,7 +356,7 @@ export const diagnosticCodes: Readonly<Record<DiagnosticCode, DiagnosticExplanat
   },
   "unresolved-reference": {
     summary:
-      "A name written where the game looks something up, which neither the base game nor the mod defines: a technology, a sprite, a scripted trigger, the entity <key>_entity a ship size is drawn with.",
+      "A name written where the game looks something up, which neither the base game nor the mod defines: a technology, a sprite, a scripted trigger, the entity <key>_entity a ship size is drawn with, the extendedScrollbarType a window scrolls by.",
     fix: "Define it, or correct the name; the vanilla…Ids lists of @kongyo2/stellaris-ts/ids hold the base game's.",
   },
   "unsupported-game-version": {

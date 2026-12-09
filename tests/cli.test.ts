@@ -38,6 +38,25 @@ beforeAll(async () => {
   );
 
   await writeFile(
+    join(directory, "main.ts"),
+    `import { defineMod } from "${join(process.cwd(), "src", "index.ts").replaceAll("\\", "/")}";
+     import { define } from "${join(process.cwd(), "src", "builders", "index.ts").replaceAll("\\", "/")}";
+
+     export default defineMod({ name: "Cli Main", version: "1", supportedVersion: "${SUPPORTED_VERSION}" })
+       .add(define("scripted_effect", "sts_cli_open", { set_country_flag: "sts_cli_open" }));`,
+    "utf8",
+  );
+  await writeFile(
+    join(directory, "addon.ts"),
+    `import { defineMod } from "${join(process.cwd(), "src", "index.ts").replaceAll("\\", "/")}";
+     import { define } from "${join(process.cwd(), "src", "builders", "index.ts").replaceAll("\\", "/")}";
+
+     export default defineMod({ name: "Cli Addon", version: "1", supportedVersion: "${SUPPORTED_VERSION}", dependencies: ["Cli Main"] })
+       .add(define("scripted_effect", "sts_cli_button", { sts_cli_open: true }));`,
+    "utf8",
+  );
+
+  await writeFile(
     join(directory, "split.ts"),
     `import { part } from "./part.js";
      export default part;`,
@@ -51,6 +70,31 @@ afterAll(async () => {
 });
 
 describe("the command line", () => {
+  it("checks a mod against the mods it builds on, each named with --with", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+
+    try {
+      // Alone, the scripted effect of the other mod is a key nothing takes.
+      expect(await run(["check", join(directory, "addon.ts")])).toBe(1);
+      expect(lines(error.mock.calls)).toContain("sts_cli_open is not a key");
+
+      error.mockClear();
+      expect(await run(["check", join(directory, "addon.ts"), "--with", join(directory, "main.ts")])).toBe(0);
+      expect(lines(error.mock.calls)).toBe("");
+      // Only the mod asked about is counted.
+      expect(lines(log.mock.calls)).toContain("definitions=1");
+
+      expect(await run(["check", join(directory, "addon.ts"), "--with"])).toBe(2);
+      expect(lines(error.mock.calls)).toContain("--with needs the module");
+    } finally {
+      error.mockRestore();
+      warn.mockRestore();
+      log.mockRestore();
+    }
+  });
+
   it("checks the languages it was asked about, not only English", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);

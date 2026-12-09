@@ -16,9 +16,11 @@ import { loadBlockOfEntries, type LoadBlock } from "../../src/schema/load-checks
 import {
   categoryBudgetUse,
   fleetActionFacts,
+  guiElementsOf,
   policyOptionsOf,
   subplansOf,
   type CategoryBudgetUse,
+  type GuiElement,
 } from "../../src/schema/load-facts.js";
 import { meshAnimationsOf } from "../../src/schema/mesh-animations.js";
 import { gameDeclaredFieldTypes } from "../../src/schema/open-fields.js";
@@ -162,6 +164,14 @@ export interface GameIndex {
   readonly categoryBudgetUse: Readonly<Record<string, CategoryBudgetUse>>;
   /** The options each policy holds, by name. */
   readonly policyOptions: Readonly<Record<string, readonly string[]>>;
+  /**
+   * The elements the interface keeps by name, by the word each is declared
+   * with in a `guiTypes` block, lower-cased: the last one read of a name,
+   * which is the one the name finds.
+   */
+  readonly guiElements: Readonly<Record<string, readonly string[]>>;
+  /** The `extendedScrollbarType`s that say `horizontal = yes`. */
+  readonly horizontalScrollbars: readonly string[];
   /** The `@name`s `common/scripted_variables` declares for every file of the game. */
   readonly scriptedVariables: readonly string[];
   /** The `id`s the triggers and effects of the base game's fleet actions register. */
@@ -654,6 +664,21 @@ export async function indexGame(model: SchemaModel, gamePath: string, version: s
     policyOptions[id] = policyOptionsOf(body);
   }
 
+  // One table for the whole interface, which folds case and keeps the last
+  // element put under a name.
+  const guiByName = new Map<string, GuiElement>();
+  for (const [key, body] of await rootsInReadOrder("interface")) {
+    if (key.toLowerCase() === "guitypes") {
+      for (const element of guiElementsOf(body)) {
+        guiByName.set(element.name.toLowerCase(), element);
+      }
+    }
+  }
+  const guiElements: Record<string, string[]> = {};
+  for (const element of [...guiByName.values()].sort((left, right) => compareOrdinal(left.name, right.name))) {
+    (guiElements[element.kind] ??= []).push(element.name);
+  }
+
   const scriptedVariables = new Set<string>();
   await forEachDocument("common/scripted_variables", true, (_fileName, document) => {
     for (const entry of document.entries) {
@@ -733,6 +758,11 @@ export async function indexGame(model: SchemaModel, gamePath: string, version: s
     economicPlanSubplans: sortedRecord(economicPlanSubplans),
     categoryBudgetUse: sortedRecord(budgetUse),
     policyOptions: sortedRecord(policyOptions),
+    guiElements: sortedRecord(guiElements),
+    horizontalScrollbars: [...guiByName.values()]
+      .filter((element) => element.kind === "extendedscrollbartype" && element.horizontal)
+      .map((element) => element.name)
+      .sort(compareOrdinal),
     scriptedVariables: [...scriptedVariables].sort(compareOrdinal),
     scriptIds: { trigger: [...triggerIds].sort(compareOrdinal), effect: [...effectIds].sort(compareOrdinal) },
   };
