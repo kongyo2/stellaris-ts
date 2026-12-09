@@ -282,32 +282,37 @@ function vanillaFilePaths(): ReadonlySet<string> {
 }
 
 /**
- * The files the game would find with this mod installed: the base game's, and
- * every file the mod writes — its assets, its raw files and the files its
- * definitions land in.
+ * The files the game would find with these mods installed, the mod checked
+ * and the ones it builds on: the base game's, and every file a mod writes —
+ * its assets, its raw files and the files its definitions land in.
  *
- * Not the base game's files in a directory the mod names in `replace_path`:
- * the game reads none of them, so one the mod does not ship itself is not
- * there. As the definitions of such a directory are treated, the directory is
- * the one named and not the ones inside it.
+ * Not the base game's files in a directory one of the mods names in
+ * `replace_path`: the game reads none of them, whichever mod said so, and one
+ * no mod ships itself is not there. As the definitions of such a directory
+ * are treated, the directory is the one named and not the ones inside it.
  *
  * Folded, as the file system the game is mostly run on folds: a texture
  * shipped as `Body.dds` is found under `body.dds` there.
  */
-function fileLookup(mod: Mod): (path: string) => boolean {
+function fileLookup(mods: readonly Mod[]): (path: string) => boolean {
   const written = new Set<string>();
-  const hidden: ReadonlySet<string> = new Set((mod.options.replacePaths ?? []).map((path) => foldedPath(path)));
+  const hidden = new Set<string>();
 
-  for (const asset of mod.assets) {
-    written.add(foldedPath(asset.path));
-  }
-  for (const file of mod.files) {
-    written.add(foldedPath(file.path));
-  }
-  for (const definition of mod.definitions) {
-    const path: string | undefined = definitionFilePath(mod.options, definition);
-    if (path !== undefined) {
-      written.add(foldedPath(path));
+  for (const mod of mods) {
+    for (const path of mod.options.replacePaths ?? []) {
+      hidden.add(foldedPath(path));
+    }
+    for (const asset of mod.assets) {
+      written.add(foldedPath(asset.path));
+    }
+    for (const file of mod.files) {
+      written.add(foldedPath(file.path));
+    }
+    for (const definition of mod.definitions) {
+      const path: string | undefined = definitionFilePath(mod.options, definition);
+      if (path !== undefined) {
+        written.add(foldedPath(path));
+      }
     }
   }
 
@@ -2535,8 +2540,7 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
     [...dependencies.flatMap((dependency) => dependency.definitions), ...mod.definitions],
     new Map([...dependencyFiles, ...parsedFiles]),
   );
-  const lookups: readonly ((path: string) => boolean)[] = [mod, ...dependencies].map((each) => fileLookup(each));
-  const fileExists = (path: string): boolean => lookups.some((lookup) => lookup(path));
+  const fileExists: (path: string) => boolean = fileLookup([mod, ...dependencies]);
   const idSets = new Map<string, ReadonlySet<string>>();
   const known = (type: string): ReadonlySet<string> | undefined => {
     const ids: readonly string[] | undefined = idsByType[type];
@@ -2680,7 +2684,11 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
   }
   /** The keys every definition of an id writes between them, by `type:id`, lower-cased. */
   const overlaidKeys = new Map<string, Set<string>>();
-  for (const definition of definitions) {
+  /** What the mods this one builds on define, as `type:id`: read before anything of this mod's. */
+  const dependencyIdentities: ReadonlySet<string> = new Set(
+    dependencyDefinitions.map((definition) => `${definition.type}:${definition.id}`),
+  );
+  for (const definition of [...dependencyDefinitions, ...definitions]) {
     const identity: string = `${definition.type}:${definition.id}`;
     const keys: Set<string> = overlaidKeys.get(identity) ?? new Set<string>();
     for (const [key] of entriesOf(definition.body).keyed) {
@@ -2781,7 +2789,8 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
       !hiddenDirectories.has(definition.directory) && (vanillaIdsByType[definition.type] ?? []).includes(definition.id);
     // Read into a definition that is already there: what this one leaves out
     // the other has, so nothing is missing from it.
-    const readIntoAnother: boolean = precedence === "overlaid" && (definesVanillaId || seen.has(identity));
+    const readIntoAnother: boolean =
+      precedence === "overlaid" && (definesVanillaId || seen.has(identity) || dependencyIdentities.has(identity));
 
     if (precedence === "overlaid") {
       if (definesVanillaId) {
@@ -2948,11 +2957,29 @@ export function validate(mod: Mod, options: ValidationOptions = {}): readonly Va
 
   // An id two blocks register, counting each copy the game builds of a
   // scripted effect that holds one.
-  for (const finding of scriptIdFindings(scriptedDefinitions, walker.calls ?? [], vanillaScriptIds)) {
+  // What a mod this one builds on registers counts with it: an id it uses is
+  // taken, and a scripted effect of its own is built once more for each call
+  // this mod makes of it.
+  const borrowed: readonly ScriptedDefinition[] = dependencyDefinitions.map((definition) => ({
+    id: definition.id,
+    type: definition.type,
+    body: loadBlockOf(definition.body),
+    borrowed: true,
+  }));
+  for (const finding of scriptIdFindings([...scriptedDefinitions, ...borrowed], walker.calls ?? [], vanillaScriptIds)) {
     diagnostics.push({ severity: "error", code: "duplicate-script-id", ...finding });
   }
 
-  diagnostics.push(...plansWithoutIncome(definitions, hiddenDirectories));
+  // A plan one of those mods defines is read before this mod's definition of
+  // it, which is read into it: its income is the plan's.
+  const ownPlans: ReadonlySet<string> = new Set(
+    definitions.filter((definition) => definition.type === "economic_plan").map((definition) => definition.id),
+  );
+  diagnostics.push(
+    ...plansWithoutIncome([...dependencyDefinitions, ...definitions], hiddenDirectories).filter((diagnostic) =>
+      ownPlans.has(diagnostic.definition),
+    ),
+  );
   diagnostics.push(...scriptedVariables(mod, parsedFiles, mentioned, hiddenDirectories));
 
   return diagnostics.sort(

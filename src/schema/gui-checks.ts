@@ -126,29 +126,63 @@ const SINGLE_PIECES: Readonly<Record<string, readonly string[]>> = {
 
 const BOUNDED: readonly string[] = ["if_resolution", "if_scaled_resolution"];
 
-/** The blocks an element holds that are read only at some sizes of the screen. */
-function boundedBlocks(element: LoadBlock): readonly LoadBlock[] {
-  return BOUNDED.flatMap((key) => valuesOf(element, key)).filter((value): value is LoadBlock => value.kind === "block");
+/** `moveable` and `movable` are one case of the window's reader. */
+const MOVED: readonly string[] = ["moveable", "movable"];
+const DRAGGED: readonly string[] = ["drag_scroll"];
+
+/**
+ * The blocks an element holds that are read only at some sizes of the screen,
+ * each with the key it is written under. What such a block writes is handed to
+ * the element it stands in (`0x1c0b9f0`): at those sizes it is the element's
+ * own, read after the rest.
+ */
+function boundedBlocks(element: LoadBlock): readonly (readonly [string, LoadBlock])[] {
+  return element.entries.flatMap((entry): (readonly [string, LoadBlock])[] =>
+    entry.key !== undefined && entry.value.kind === "block" && BOUNDED.includes(entry.key.toLowerCase())
+      ? [[entry.key, entry.value]]
+      : [],
+  );
+}
+
+/** The yes or no a block's last word under one of these keys says; nothing where none is written. */
+function flagOf(block: LoadBlock, keys: readonly string[]): boolean | undefined {
+  const written: LoadEntry | undefined = block.entries
+    .filter((entry) => entry.key !== undefined && keys.includes(entry.key.toLowerCase()))
+    .at(-1);
+  return written === undefined ? undefined : isYes(written.value);
 }
 
 interface Scrollbar {
   /** `verticalScrollbar` or `horizontalScrollbar`, as written. */
   readonly key: string;
+  /** Where it is written, from the window: the key, behind the `if_resolution` that holds it. */
+  readonly path: string;
   readonly vertical: boolean;
   readonly name: string;
 }
 
-/** The scrollbars a window names: the last word written under each key, as its reader keeps it. */
+/**
+ * The scrollbars a window names: the last word written under each key, as its
+ * reader keeps it, and the one each block read at some sizes of the screen
+ * names in its place.
+ */
 function scrollbarsOf(window: LoadBlock): readonly Scrollbar[] {
   const found: Scrollbar[] = [];
 
-  for (const vertical of [true, false]) {
-    const wanted: string = vertical ? "verticalscrollbar" : "horizontalscrollbar";
-    const entry: LoadEntry | undefined = window.entries.filter((each) => each.key?.toLowerCase() === wanted).at(-1);
-    const name: string | undefined = scalarOf(entry?.value);
-    if (entry?.key !== undefined && name !== undefined && name.length > 0) {
-      found.push({ key: entry.key, vertical, name });
+  const read = (block: LoadBlock, prefix: string): void => {
+    for (const vertical of [true, false]) {
+      const wanted: string = vertical ? "verticalscrollbar" : "horizontalscrollbar";
+      const entry: LoadEntry | undefined = block.entries.filter((each) => each.key?.toLowerCase() === wanted).at(-1);
+      const name: string | undefined = scalarOf(entry?.value);
+      if (entry?.key !== undefined && name !== undefined && name.length > 0) {
+        found.push({ key: entry.key, path: join(prefix, entry.key), vertical, name });
+      }
     }
+  };
+
+  read(window, "");
+  for (const [key, bounded] of boundedBlocks(window)) {
+    read(bounded, key);
   }
 
   return found;
@@ -189,7 +223,7 @@ function windowChecks(window: LoadBlock, path: string, context: LoadCheckContext
   // A background written for some sizes of the screen may be the only one.
   const backgrounds: boolean =
     valuesOf(window, "background").length > 0 ||
-    boundedBlocks(window).some((bounded) => bounded.open || valuesOf(bounded, "background").length > 0);
+    boundedBlocks(window).some(([, bounded]) => bounded.open || valuesOf(bounded, "background").length > 0);
 
   if (bars.length > 0 && !backgrounds && !window.open) {
     findings.push({
@@ -219,7 +253,7 @@ function windowChecks(window: LoadBlock, path: string, context: LoadCheckContext
       findings.push({
         code: "unresolved-reference",
         severity: "error",
-        path: join(path, bar.key),
+        path: join(path, bar.path),
         message: `${bar.key} = ${bar.name} ${what}. A window's scrollbar has to be an extendedScrollbarType, declared in a guiTypes block by that name: the game logs 'Error: Failed to create extendedScrollbarType "${bar.name}"' when it builds the window${missing}, and the window gets no ${side} bar, so what lies beyond its edge cannot be reached. The base game's are ${bar.vertical ? "right_vertical_slider and right_vertical_slider_s" : "bottom_horizontal_slider and invisible_horizontal_slider"}.`,
       });
       continue;
@@ -228,7 +262,7 @@ function windowChecks(window: LoadBlock, path: string, context: LoadCheckContext
     if (found.horizontal === bar.vertical) {
       findings.push({
         code: "misdirected-scrollbar",
-        path: join(path, bar.key),
+        path: join(path, bar.path),
         message: bar.vertical
           ? `${bar.key} = ${bar.name} names an extendedScrollbarType that says horizontal = yes. The game checks the direction when it builds the window and calls the bar faulty ('Vertical scrollbar for "${name}" is faulty, scrollbar element "${bar.name}" is set as horizontal.'), a line a normal start writes to no log: the window gets a bar laid out for the other direction. Name a vertical one, such as right_vertical_slider.`
           : `${bar.key} = ${bar.name} names an extendedScrollbarType that does not say horizontal = yes. The game checks the direction when it builds the window and calls the bar faulty ('Horizontal scrollbar for "${name}" is faulty, scrollbar element "${bar.name}" is set as vertical.'), a line a normal start writes to no log: the window gets a bar laid out for the other direction. Name a horizontal one, such as bottom_horizontal_slider, or write horizontal = yes in the one named.`,
@@ -236,12 +270,28 @@ function windowChecks(window: LoadBlock, path: string, context: LoadCheckContext
     }
   }
 
-  const moveable: boolean = isYes(valuesOf(window, "moveable").at(-1)) || isYes(valuesOf(window, "movable").at(-1));
+  // The window as it stands, and once more for each block read at some sizes
+  // of the screen, whose words are read over the window's own.
+  const own = {
+    where: "drag_scroll",
+    moved: flagOf(window, MOVED) ?? false,
+    dragged: flagOf(window, DRAGGED) ?? false,
+    background: valuesOf(window, "background").length > 0,
+  };
+  const torn = [
+    own,
+    ...boundedBlocks(window).map(([key, bounded]) => ({
+      where: key,
+      moved: flagOf(bounded, MOVED) ?? own.moved,
+      dragged: flagOf(bounded, DRAGGED) ?? own.dragged,
+      background: own.background || valuesOf(bounded, "background").length > 0,
+    })),
+  ].find((version) => version.moved && version.dragged && version.background);
 
-  if (moveable && isYes(valuesOf(window, "drag_scroll").at(-1)) && valuesOf(window, "background").length > 0) {
+  if (torn !== undefined) {
     findings.push({
       code: "conflicting-fields",
-      path: join(path, "drag_scroll"),
+      path: join(path, torn.where),
       message: `The window ${name} is both moveable and drag_scroll. A drag on its background can move the window or scroll it, and the game ties it to neither: it logs 'Window "${name}" has both maveable and dragscroll set and behavior can not be both so ignoring.' Keep the one that is meant.`,
     });
   }

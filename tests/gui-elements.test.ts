@@ -254,6 +254,26 @@ describe("a window's scrollbars", () => {
     expect(paths(expanded, "missing-background")).toEqual(["containerWindowType.dropDownBoxType.expandedWindow"]);
   });
 
+  it("are checked where a block read at some sizes of the screen names them", () => {
+    const target = mod().add(
+      gui(
+        window("sts_sized", {
+          background,
+          drag_scroll: true,
+          if_resolution: { min_width: 1000, verticalScrollbar: "sts_no_bar" },
+          if_scaled_resolution: { min_height: 900, moveable: true },
+        }),
+      ),
+    );
+    const bare = mod().add(
+      gui(window("sts_sized_bare", { if_resolution: { min_width: 1000, verticalScrollbar: "right_vertical_slider" } })),
+    );
+
+    expect(paths(target, "unresolved-reference")).toEqual(["containerWindowType.if_resolution.verticalScrollbar"]);
+    expect(paths(target, "conflicting-fields")).toEqual(["containerWindowType.if_scaled_resolution"]);
+    expect(paths(bare, "missing-background")).toEqual(["containerWindowType"]);
+  });
+
   it("cannot be dragged by a window that is moved by the same drag", () => {
     const both = mod().add(gui(window("sts_torn", { background, moveable: true, drag_scroll: true })));
     const one = mod().add(gui(window("sts_whole", { background, moveable: false, drag_scroll: true })));
@@ -351,6 +371,95 @@ describe("a mod checked with the mods it builds on", () => {
 
   it("finds what they define, and is told nothing of their own mistakes", () => {
     expect(validate(addon(["Sts Main"]), { dependencies: [main()] })).toEqual([]);
+  });
+
+  it("reads no file of the base game from a directory it replaces, whichever mods it is checked with", () => {
+    const hiding = (): Mod =>
+      defineMod({
+        name: "Sts Hiding",
+        version: "1",
+        supportedVersion: SUPPORTED_VERSION,
+        dependencies: ["Sts Main"],
+        replacePaths: ["gfx/models/portraits/biogenesis"],
+      }).add(
+        define(
+          "model_mesh",
+          "sts_mesh",
+          { file: "gfx/models/portraits/biogenesis/bio_01_portrait_01_f_01.mesh" },
+          { file: "portraits/sts/sts_meshes.gfx" },
+        ),
+      );
+
+    expect(found(hiding(), "missing-file")).toHaveLength(1);
+    expect(validate(hiding(), { dependencies: [main()] }).filter((each) => each.code === "missing-file")).toHaveLength(
+      1,
+    );
+  });
+
+  it("reads its definition of an authority into the one they define", () => {
+    const base: Mod = defineMod({ name: "Sts Main", version: "1", supportedVersion: SUPPORTED_VERSION }).add(
+      define("authority", "auth_sts", entries([["election_type", "oligarchic"]])),
+    );
+    const extending = (): Mod =>
+      defineMod({
+        name: "Sts Addon",
+        version: "1",
+        supportedVersion: SUPPORTED_VERSION,
+        dependencies: ["Sts Main"],
+      }).add(define("authority", "auth_sts", entries([["election_term_years", 10]])));
+
+    expect(found(extending(), "missing-field").length).toBeGreaterThan(0);
+    expect(validate(extending(), { dependencies: [base] }).filter((each) => each.code === "missing-field")).toEqual([]);
+  });
+
+  it("counts each call it makes of a scripted effect of theirs that registers an id", () => {
+    const base: Mod = defineMod({ name: "Sts Main", version: "1", supportedVersion: SUPPORTED_VERSION }).add(
+      define(
+        "scripted_effect",
+        "sts_gather",
+        entries([
+          [
+            "queue_actions",
+            {
+              find_closest_fleet: {
+                trigger: { id: "sts.find", is_ship_class: "shipclass_military" },
+                found_fleet: { move_to: "this" },
+              },
+            },
+          ],
+        ]),
+      ),
+    );
+    const caller = (id: string) =>
+      define(
+        "event",
+        id,
+        entries([
+          ["is_triggered_only", true],
+          ["hide_window", true],
+          ["immediate", { every_owned_fleet: { sts_gather: true } }],
+        ]),
+        { as: "country_event" },
+      );
+    const calling = (...ids: readonly string[]): Mod =>
+      ids.reduce(
+        (target, id) => target.add(caller(id)),
+        defineMod({
+          name: "Sts Addon",
+          version: "1",
+          supportedVersion: SUPPORTED_VERSION,
+          dependencies: ["Sts Main"],
+        }),
+      );
+    const twice = validate(calling("sts_addon.1", "sts_addon.2"), { dependencies: [base] }).filter(
+      (each) => each.code === "duplicate-script-id",
+    );
+
+    expect(twice.map((each) => each.definition)).toEqual(["sts_gather"]);
+    expect(twice[0]?.message).toContain("2 of them");
+    expect(
+      validate(calling("sts_addon.1"), { dependencies: [base] }).filter((each) => each.code === "duplicate-script-id"),
+    ).toEqual([]);
   });
 
   it("is told when its dependencies do not name one of them", () => {

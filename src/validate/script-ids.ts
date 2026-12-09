@@ -36,6 +36,12 @@ export interface ScriptedDefinition {
   readonly id: string;
   readonly type: string;
   readonly body: LoadBlock;
+  /**
+   * A definition of a mod the one checked builds on. What it registers is
+   * counted, and nothing is reported of it but an id it registers once more
+   * for each call the mod checked makes of it.
+   */
+  readonly borrowed?: boolean;
 }
 
 /** One call of a scripted effect or trigger, as the walk of a definition found it. */
@@ -58,6 +64,8 @@ export interface ScriptIdFinding {
 
 interface Site extends ScriptId {
   readonly definition: string;
+  /** Written in a mod the one checked builds on. */
+  readonly borrowed: boolean;
   /** How many copies of the block the game reads. */
   readonly copies: number;
   /** The scripted effect or trigger it is written in, when it is in one. */
@@ -174,6 +182,7 @@ export function scriptIdFindings(
       bucket.push({
         ...registered,
         definition: definition.id,
+        borrowed: definition.borrowed === true,
         copies: scriptedKey === undefined ? 1 : copies(scriptedKey),
         scripted: inScripted ? definition.id : undefined,
         callers: scriptedKey === undefined ? [] : callers(scriptedKey),
@@ -201,7 +210,9 @@ export function scriptIdFindings(
     const logged: string = `${family === "trigger" ? "A trigger" : "An effect"} with id = "${first.id}" already exist. id has to be unique`;
 
     for (const site of bucket) {
-      if (site.copies === 0) {
+      // One of another mod's is that mod's to report, unless it is a scripted
+      // effect the mod checked calls: each of those calls registers the id.
+      if (site.copies === 0 || (site.borrowed && (site.scripted === undefined || site.callers.length === 0))) {
         continue;
       }
 
